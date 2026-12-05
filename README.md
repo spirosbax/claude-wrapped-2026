@@ -1,10 +1,10 @@
-# Claude Wrapped 2026, Christmas edition
+# Claude Wrapped 2026
 
 Your year with Claude Code as a Spotify-Wrapped-style story: one command reads Claude Code's own files on
 your computer and opens an animated page with your numbers.
 
 ```sh
-git clone --depth 1 --branch v0.2.0 https://github.com/spirosbax/claude-wrapped-christmas && python3 claude-wrapped-christmas/wrapped.py
+git clone --depth 1 https://github.com/spirosbax/claude-wrapped-2026 && python3 claude-wrapped-2026/wrapped.py
 ```
 
 Needs macOS, Linux or WSL, git and Python 3. `wrapped.py` is one readable Python file, standard library

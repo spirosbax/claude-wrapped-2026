@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude Wrapped, Christmas edition: your year with Claude Code, counted on your own computer.
+"""Claude Wrapped 2026: your year with Claude Code, counted on your own computer.
 
 It reads Claude Code's files in ~/.claude (history.jsonl and projects/**/*.jsonl), counts,
 puts the counts into docs/index.html and opens the result in your browser.
