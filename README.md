@@ -4,10 +4,11 @@ Your year with Claude Code as a Spotify-Wrapped-style story: one command reads C
 your computer and opens an animated page with your numbers.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/spirosbax/claude-wrapped-christmas/v0.2.0/install.sh | sh
+git clone --depth 1 --branch v0.2.0 https://github.com/spirosbax/claude-wrapped-christmas && python3 claude-wrapped-christmas/wrapped.py
 ```
 
-With options: `curl -fsSL .../install.sh | sh -s -- --name Ada`. Or clone the repo and run `python3 wrapped.py`.
+Needs macOS, Linux or WSL, git and Python 3. `wrapped.py` is one readable Python file, standard library
+only, with no network calls: read it before you run it. Options go at the end: `... wrapped.py --name Ada`.
 
 ## What it shows
 
