@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<!-- The page's numbers, filled in by wrapped.py. An empty block shows the demo person; #demo in the URL does too. -->
+<script id="wrapped-data" type="application/json"></script>
+<style>
+/* VOICE: loud, warm, a bit cheeky; the same year-end party for one person and their model, held on a winter night.
+   IDEA: an Instagram story played like a festival set, lit like a film's winter night: candle light, frost, snow with depth.
+   PICTURE: a canvas scene per slide drawn from the real numbers (dots, orbits, clocks, jars, swarms, vinyl, a bookshelf), lit in gold and frost.
+   COLOUR and TYPE: midnight blue, pine and cranberry grounds, candle gold, frosted white; Archivo, wide and heavy.
+   LAYOUT: one 9:16 story card, full screen on a phone, centered card on a desktop; tap right/left, hold to pause. */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#050A18;overflow:hidden;overscroll-behavior:none}
+body{font-family:Archivo,system-ui,sans-serif;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#bg{position:fixed;inset:0;transition:background-color .8s ease;opacity:.55}
+#app{position:relative;width:100vw;height:100dvh;overflow:hidden;container-type:size;user-select:none;-webkit-user-select:none;touch-action:manipulation;color:var(--ink,#F6F2EA)}
+@media (min-width:560px){#app{height:min(calc(100dvh - 40px),920px);width:calc(min(calc(100dvh - 40px),920px) * .5);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 140px rgba(242,196,109,.08)}}
+.s{position:absolute;inset:0;visibility:hidden;background:var(--bg);color:var(--ink)}
+.s.on,.s.out{visibility:visible}.s.on{z-index:2}.s.out{z-index:1}
+.s.on.wipe{animation:wipe .75s cubic-bezier(.75,0,.2,1)}
+@keyframes wipe{from{clip-path:circle(0% at var(--x,50%) var(--y,50%))}to{clip-path:circle(150% at var(--x,50%) var(--y,50%))}}
+.s canvas{position:absolute;inset:0;width:100%;height:100%}
+#ov{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.c{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + max(58px,8cqh)) 7cqw calc(env(safe-area-inset-bottom) + max(26px,4cqh));display:flex;flex-direction:column;gap:min(1.4cqh,10px);pointer-events:none}
+.c>*{margin:0}
+.r{opacity:0}
+.on .r{animation:rise .9s cubic-bezier(.2,.9,.25,1.12) both;animation-delay:var(--d,0s)}
+.on .r.z{animation-name:zoom}.on .r.f{animation-name:flip}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes zoom{0%{opacity:0;transform:scale(.4) rotate(-6deg)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes flip{from{opacity:0;transform:perspective(600px) rotateY(95deg)}to{opacity:1;transform:none}}
+.k{font-size:min(5.2cqw,2.7cqh);font-weight:650}
+.h{font-size:min(21.5cqw,12cqh);font-weight:900;font-stretch:112%;line-height:.84;letter-spacing:-.045em;white-space:nowrap}
+.h.m{font-size:min(16.5cqw,9.5cqh)}.h.xs{font-size:min(15cqw,8.5cqh)}
+/* a glint of light sweeps across every big number; padding keeps descenders inside the painted box */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.h{background-image:linear-gradient(105deg,currentColor 0 45%,var(--gl,#FFF3D1) 50%,currentColor 55% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.12em 0 .16em;margin-block:-.12em -.16em}
+.on .h.r.z{animation:zoom .9s cubic-bezier(.2,.9,.25,1.12) var(--d,0s) both,glint 7s ease-in-out calc(var(--d,0s) + 1.2s) infinite}
+}
+@keyframes glint{0%{background-position:100% 0}34%,100%{background-position:0 0}}
+.t{font-size:min(9.6cqw,5cqh);font-weight:900;line-height:1.02;text-wrap:balance}
+.p{font-size:min(4.6cqw,2.45cqh);line-height:1.35;text-wrap:pretty;max-width:34em}
+.n{font-size:min(3.4cqw,1.8cqh);opacity:.7}
+.sp{flex:1}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:min(2.6cqw,10px)}
+.tile{border-radius:min(5cqw,20px);padding:min(3.6cqw,14px)}
+.tile b{display:block;font-size:min(6.6cqw,3.4cqh);font-weight:900;line-height:1.05;white-space:nowrap}
+.tile span{font-size:min(3.6cqw,1.9cqh);font-weight:600}
+.list{display:flex;flex-direction:column;gap:min(1.6cqw,7px)}
+.rk{display:flex;align-items:center;gap:3cqw;border-radius:min(4cqw,16px);padding:min(2.2cqh,11px) min(3.6cqw,14px)}
+.rk b{font-size:min(6.4cqw,3.3cqh);font-weight:900;width:6cqw}
+.rk span{flex:1;font-size:min(4.6cqw,2.4cqh);font-weight:800;overflow-wrap:anywhere}
+.rk i{font-style:normal;font-size:min(4cqw,2.1cqh);font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;border-radius:99px;padding:8px 14px;font-weight:700;font-size:min(3.8cqw,2cqh);box-shadow:0 0 28px rgba(242,196,109,.45)}
+.on .pulse{animation:pulse 1.6s ease-in-out infinite 1.4s}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 42px rgba(242,196,109,.7)}}
+.leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:min(4cqw,2.1cqh);font-weight:700}
+.leg i{display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tm{display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:repeat(5,minmax(0,1fr));gap:6px;height:min(44cqh,92cqw)}
+.tm div{border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;font-size:min(3.8cqw,2cqh);overflow:hidden}
+.tm div b{font-size:min(6cqw,3.2cqh);font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:min(2.4cqw,10px)}
+.cards div{background:rgba(214,228,255,.12);border-radius:18px;padding:min(3.4cqw,14px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.cards b{display:block;font-size:min(8cqw,4.2cqh);color:#F2C46D;font-weight:900;line-height:1}
+.cards strong{display:block;font-size:min(4.6cqw,2.4cqh)}
+.cards span{font-size:min(3.4cqw,1.8cqh);opacity:.88}
+.term{background:#0A1430;color:#F6F2EA;border-radius:18px;padding:min(3.6cqw,14px);font:500 min(3.7cqw,1.95cqh)/1.55 ui-monospace,Menlo,monospace;box-shadow:0 14px 40px rgba(60,40,0,.25)}
+.term p{margin:0;overflow:hidden;white-space:nowrap;width:0}
+.on .term p{animation:type .5s steps(18) forwards;animation-delay:var(--d)}
+@keyframes type{to{width:100%}}
+.card{position:relative;overflow:hidden;background:linear-gradient(150deg,#FFF0C8,#EDC46C 42%,#C08A33 74%,#F4D68E);color:#2A0B14;border-radius:min(7cqw,28px);padding:min(5.6cqw,22px);display:flex;flex-direction:column;gap:min(1.6cqh,12px);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 70px rgba(242,196,109,.2)}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 45%,rgba(255,255,255,.55) 50%,transparent 55%) no-repeat;background-size:300% 100%;background-position:100% 0;pointer-events:none}
+.on .card::after{animation:sheen 6s ease-in-out 1.8s infinite}
+@keyframes sheen{0%{background-position:100% 0}35%,100%{background-position:0 0}}
+.card .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:min(1.6cqh,12px) 12px}
+.card .g span{display:block;font-size:min(3.3cqw,1.75cqh);font-weight:600}
+.card .g b{display:block;font-size:min(5.6cqw,2.9cqh);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bars{position:absolute;z-index:10;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;display:flex;gap:3px;pointer-events:none}
+#bars div{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink,#fff) 28%,transparent)}
+#bars i{display:block;height:100%;width:0;border-radius:2px;background:var(--ink,#fff);box-shadow:0 0 7px rgba(242,196,109,.75)}
+#top{position:absolute;z-index:10;top:calc(env(safe-area-inset-top) + 18px);left:14px;right:6px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;pointer-events:none}
+#top button,.btn{pointer-events:auto;min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:22px;display:grid;place-items:center}
+#top button:focus-visible,.btn:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#held{position:absolute;z-index:11;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);opacity:0;transition:.2s;background:rgba(6,12,30,.6);color:#fff;border-radius:99px;padding:10px 18px;font-weight:800;pointer-events:none}
+#app.paused #held{opacity:1;transform:translate(-50%,-50%)}
+.tb{display:flex}
+#pause .iy,#pause[aria-pressed=true] .ip{display:none}#pause[aria-pressed=true] .iy{display:block}
+#sheet{position:absolute;inset:0;z-index:30;background:rgba(6,10,24,.95);color:#F6F2EA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+#sheet[hidden],.btn[hidden]{display:none}
+#shot{height:min(calc(100% - 170px),calc((100cqw - 32px) * 1.7778));aspect-ratio:9/16;width:auto;max-width:100%;border-radius:14px;background:#141c33;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#shmsg{margin:0;max-width:30em;text-align:center;font-size:14px;line-height:1.4;font-weight:600}
+.shb{display:flex;gap:10px;width:100%;max-width:360px}
+.cmd{pointer-events:auto;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;cursor:text}a.btn{text-decoration:none}.btn.big.ghost{background:transparent;color:#F6F2EA;box-shadow:inset 0 0 0 2px rgba(246,242,234,.5)}
+.btn.ghost{background:transparent;color:#F6F2EA;box-shadow:inset 0 0 0 2px rgba(246,242,234,.5)}
+.snap *{animation:none!important}.snap .r{opacity:1}.snap .term p{width:auto}
+.btn.big{pointer-events:auto;height:56px;border-radius:28px;background:#F6F1E4;color:#0A1430;font-weight:850;font-size:17px;width:100%;box-shadow:0 0 30px rgba(242,196,109,.25)}
+@media (prefers-reduced-motion:reduce){.on .r,.on .term p,.s.on.wipe,.on .pulse,.on .h.r.z{animation:none!important;opacity:1;width:auto}.r{opacity:1}.card::after{display:none}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main id="app" aria-roledescription="story" aria-label="Claude Wrapped 2026">
+  <canvas id="ov" aria-hidden="true"></canvas>
+  <div id="bars" aria-hidden="true"></div>
+  <div id="top"><span id="ttl">Claude Wrapped · 2026</span><span class="tb"><button id="share" aria-label="Share this slide as an image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button id="pause" aria-pressed="false" aria-label="Pause story"><svg class="ip" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="4" height="14" rx="1.5"/><rect x="11" y="2" width="4" height="14" rx="1.5"/></svg><svg class="iy" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6v12.8a1 1 0 0 0 1.5.86l10.7-6.4a1 1 0 0 0 0-1.72L6 1.74a1 1 0 0 0-1.5.86z"/></svg></button></span></div>
+  <div id="held">Paused</div>
+  <div id="sheet" role="dialog" aria-modal="true" aria-label="Share this slide" hidden><img id="shot" alt="This slide as a 1080 by 1920 story image"><p id="shmsg"></p><div class="shb"><button id="save" class="btn big" hidden>Save image</button><button id="shclose" class="btn big ghost">Close</button></div></div>
+</main>
+<script>
+{
+// ---------- data: the wrapped-data block, or the demo person ----------
+const DEMO = {"name":"Robin","year":2026,"asOf":"2026-12-04","prompts":1284,"sessions":141,"days":56,"perDay":23,"since":"May 25","agentTok":0.004,"subTok":0,"scriptTok":0.004,"youTools":6210,"agentTools":14,"scripted":3,"months":[0,0,0,0,55,242,269,219,183,239,48,29],"hours":[7,3,1,0,0,0,0,1,4,33,68,77,64,78,88,81,73,66,57,97,133,156,130,67],"streak":3,"streakFrom":151,"best":["Aug 4",41],"weekend":12,"day":{"144":37,"147":18,"151":21,"152":31,"153":9,"158":24,"163":14,"165":12,"168":10,"170":34,"172":12,"173":16,"174":21,"179":38,"182":11,"189":23,"193":27,"194":38,"195":36,"198":37,"203":17,"205":22,"207":20,"210":38,"215":41,"216":13,"217":14,"224":16,"228":16,"231":24,"233":28,"235":17,"236":8,"237":22,"242":20,"249":27,"252":40,"257":31,"258":25,"259":29,"270":31,"273":10,"277":39,"278":34,"279":38,"284":35,"289":21,"294":21,"299":11,"300":30,"315":10,"320":10,"321":15,"326":13,"336":19,"337":10},"tokens":0.92,"cache":91,"written":3.1,"novels":4,"tokHour":[0.005,0.002,0.001,0.0,0.0,0.0,0.0,0.001,0.003,0.024,0.049,0.055,0.046,0.056,0.063,0.058,0.052,0.047,0.041,0.069,0.095,0.11,0.093,0.048],"agTokHour":[0,0,0,0,0,0,0,0,0,0.002,0,0.002,0,0,0,0,0,0,0,0,0,0,0,0],"models":[["Sonnet 5.5",81],["Opus 5.5",19]],"agents":0,"atOnce":0,"atOnceWhen":"","agentBusy":["",0],"agentRun":"","agHour":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"genres":[["TypeScript",412],["CSS",220],["JSON",96],["Markdown",51],["YAML",12]],"artists":[["Atlassian",214],["GitHub",96],["Linear",40],["2 private ones",31]],"skills":[["code-review",23],["3 private ones",14],["simplify",9]],"slash":[["/clear",88],["/compact",41],["/model",12],["2 private ones",7]],"swears":[["d*mn",2]],"swearTotal":2,"typed":1284,"please":210,"thanks":133,"questions":58,"medianWords":11,"projects":[702,411,171],"bash":31,"lines":18420,"removed":6211,"prs":4,"longest":["1h 52m","Oct 3"],"latest":["1:47 AM","Nov 14"],"nightShift":["",0],"tokWindow":"June 1 to December 4","wordsTyped":14120,"claudeWords":2325000,"artistsUsed":5,"artistCalls":381,"skillsUsed":5,"skillCalls":46,"slashUsed":5,"slashCalls":148,"projectCount":3};
+const BOOKS = [ // approximate word counts; short spine titles, longest first
+  ['The Little Prince', 17000, ['LITTLE PRINCE', 'PRINCE']], ['The Great Gatsby', 47094, ['THE GREAT GATSBY', 'GATSBY']],
+  ["Harry Potter and the Philosopher's Stone", 76944, ['HARRY POTTER', 'POTTER', 'HP']], ['1984', 88942, ['1984']],
+  ['The Hobbit', 95356, ['THE HOBBIT', 'HOBBIT']], ['Moby-Dick', 206052, ['MOBY-DICK', 'MOBY']],
+  ['A Game of Thrones', 298000, ['GAME OF THRONES', 'THRONES']], ['The Lord of the Rings', 481000, ['LORD OF THE RINGS', 'RINGS']],
+  ['War and Peace', 587000, ['WAR AND PEACE', 'WAR']], ['all 7 Harry Potter books', 1084170, ['HARRY POTTER 1-7', 'POTTER']],
+  ['all 5 A Song of Ice and Fire books', 1770000, ['ICE AND FIRE', 'ICE']]];
+const HP1 = 2, HPS = 9, SOIAF = 10;
+const REPO = 'https://github.com/spirosbax/claude-wrapped-christmas';
+const INSTALL = 'curl -fsSL https://raw.githubusercontent.com/spirosbax/claude-wrapped-christmas/v0.2.0/install.sh | sh';
+const raw = document.getElementById('wrapped-data').textContent.trim();
+const wantDemo = /demo/.test(location.hash + location.search);
+let src = DEMO;
+if (!wantDemo && raw) { try { src = JSON.parse(raw); } catch (e) { console.error('wrapped-data is not valid JSON, showing the demo person', e); } }
+addEventListener('hashchange', () => { if (/demo/.test(location.hash) !== wantDemo) location.reload(); });
+// strings from the data are text, never markup: escape once here; canvas text goes back through un()
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const un = s => String(s).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
+const deep = v => typeof v === 'string' ? esc(v) : Array.isArray(v) ? v.map(deep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v;
+const D = deep(src);
+D.year = D.year || 2026; D.day = D.day || {};
+['models', 'genres', 'artists', 'skills', 'slash', 'swears'].forEach(k => { D[k] = D[k] || []; if (!D[k].length) D[k].push(['', 0]); });
+D.projects = D.projects || [];
+['skillsUsed', 'skillCalls', 'artistsUsed', 'artistCalls', 'slashUsed', 'slashCalls', 'projectCount'].forEach(k => { D[k] = D[k] || 0; });
+D.latest = D.latest || ['', '']; D.nightShift = D.nightShift || ['', 0]; D.tokWindow = D.tokWindow || '';
+
+const f = n => n.toLocaleString('en-US');
+const TAU = Math.PI * 2;
+const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = x => { x = cl(x, 0, 1); return 1 - Math.pow(1 - x, 3); };
+const back = x => { x = cl(x, 0, 1); const c = 1.7; return Math.max(0, 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2)); }; // back(0) rounds to -2e-14, a negative radius throws
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const mx = a => Math.max.apply(null, a);
+const sum = a => a.reduce((x, y) => x + y, 0);
+const argmax = a => a.reduce((b, v, i) => v > a[b] ? i : b, 0);
+const argmin = a => a.reduce((b, v, i) => v < a[b] ? i : b, 0);
+const mod = (v, m) => ((v % m) + m) % m;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cnt = (n, o = {}) => `<span data-n="${n}" data-dec="${o.dec || 0}" data-pre="${o.pre || ''}" data-suf="${o.suf || ''}">${o.pre || ''}${o.dec ? n.toFixed(o.dec) : f(n)}${o.suf || ''}</span>`;
+const d = s => `style="--d:${s}s"`;
+const rows = (a, bg, num, extra = '') => a.map((r, i) => `<div class="rk r" style="--d:${.55 + i * .1}s;background:${bg};${extra}"><b style="color:${num}">${i + 1}</b><span>${r[0]}</span><i>${f(r[1])}</i></div>`).join('');
+function rr(g, x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
+function labelHours(g, cx, cy, R, col) { g.fillStyle = col; g.font = '700 12px Archivo,system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; [['midnight', 0], ['6 AM', 6], ['noon', 12], ['6 PM', 18]].forEach(([l, h]) => { const a = h / 24 * TAU - Math.PI / 2; g.fillText(l, cx + Math.cos(a) * (R + 20), cy + Math.sin(a) * (R + 20)); }); g.textBaseline = 'alphabetic'; }
+
+// ---------- numbers the copy needs, computed from the data ----------
+const ML = 'January February March April May June July August September October November December'.split(' '), MS = ML.map(m => m.slice(0, 3));
+const WDS = 'Sundays Mondays Tuesdays Wednesdays Thursdays Fridays Saturdays'.split(' ');
+const NW = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+const hl = h => h === 0 ? 'Midnight' : h === 12 ? 'Noon' : `${h % 12} ${h < 12 ? 'AM' : 'PM'}`;
+const DAY = 864e5, base = Date.UTC(D.year, 0, 1), dt = i => new Date(base + i * DAY), long = i => `${ML[dt(i).getUTCMonth()]} ${dt(i).getUTCDate()}`;
+const keys = Object.keys(D.day).map(Number).filter(k => D.day[k] > 0).sort((a, b) => a - b);
+const first = keys[0] || 0, end = /^\d{4}-\d\d-\d\d$/.test(D.asOf || '') ? Math.round((Date.UTC(+D.asOf.slice(0, 4), +D.asOf.slice(5, 7) - 1, +D.asOf.slice(8, 10)) - base) / DAY) : keys[keys.length - 1] || 0;
+let run = 0; for (let x = end; D.day[x] > 0; x--) run++;
+const runFrom = end - run + 1, OFF = (dt(0).getUTCDay() + 6) % 7; // OFF: weekday of Jan 1, Monday = 0
+const wk = Array(7).fill(0); keys.forEach(k => wk[dt(k).getUTCDay()] += D.day[k]);
+const PK = argmax(D.hours), QH = argmin(D.hours), TK = argmax(D.tokHour), AK = argmax(D.agTokHour || [0]), AH = argmax(D.agHour || [0]), HOT = argmax(D.months);
+const M2 = D.months.map((v, i) => [v, i]).filter(x => x[1] !== HOT).sort((a, b) => b[0] - a[0])[0][1];
+const m3 = k => D.months[k] + D.months[k + 1] + D.months[k + 2];
+let W3 = 0; for (let k = 1; k < 10; k++) if (m3(k) > m3(W3)) W3 = k;
+const crowd = /(\d{1,2}):\d\d\s*([AP]M)/.exec(D.atOnceWhen || '') || [], crowdH = crowd[1] ? `${crowd[1]} ${crowd[2]}` : '';
+const frac = q => Math.abs(q - 100 / 3) <= 3 ? 'A third' : Math.abs(q - 50) <= 3 ? 'Half' : Math.abs(q - 25) <= 3 ? 'A quarter' : q + '%';
+const lag = (TK - PK + 24) % 24;
+const PERS = PK >= 12 && PK < 18 && D.bash >= 50 && D.questions < 50 && D.agents > 0 && D.streak >= 14; // the ASCD card only describes data like this
+const PP = D.prompts ? Math.round((D.projects[0] || 0) / D.prompts * 100) : 0; // top project's share; names never reach the page
+// skills, plugins and commands: public names, plus one "N private ones" row. A name only leads when it beats all private ones together.
+const isPriv = r => /^\d+ private ones?$/.test(r[0]);
+const lead = a => { const p = a.find(r => r[1] > 0 && !isPriv(r)), q = a.find(isPriv); return p && (!q || p[1] >= q[1]) ? p : null; };
+const SKL = lead(D.skills), ART = lead(D.artists), SL = lead(D.slash), SL2 = SL && D.slash.find(r => r !== SL && r[1] > 0 && !isPriv(r));
+const QN = Math.round((D.typed || 0) * (D.questions || 0) / 100);
+const TALK = [['orders', (D.typed || 0) - QN], ['questions', QN], ['please', D.please || 0], ['thanks', D.thanks || 0]].filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+const gAhead = D.genres[1] && D.genres[0][1] >= 1.4 * D.genres[1][1], gDocs = gAhead && D.genres[1][0] === 'Markdown';
+// books: hero = Harry Potter (one book or the series) when you typed that much, else the biggest book you passed, else a share of the smallest
+const times = r => r >= 10 ? f(Math.round(r)) : r.toFixed(1);
+const ratio = i => (D.wordsTyped || 0) / BOOKS[i][1];
+let bookHero = ratio(HPS) >= 1 ? HPS : ratio(HP1) >= 1 ? HP1 : -1;
+if (bookHero < 0) for (let i = 0; i < BOOKS.length; i++) if (ratio(i) >= 1) bookHero = i;
+if (bookHero < 0) bookHero = 0;
+const bookR = ratio(bookHero);
+let bookMore = -1; for (let i = 0; i < BOOKS.length; i++) if (i !== bookHero && ratio(i) >= 1.5) bookMore = i;
+const bookPart = BOOKS.findIndex((b, i) => i !== bookHero && ratio(i) < 1);
+const cw = D.claudeWords || 0, cHero = cw >= BOOKS[HPS][1] ? HPS : HP1, cR = cw / BOOKS[cHero][1], cMore = cw >= BOOKS[SOIAF][1] ? SOIAF : -1;
+
+// ---------- winter light: ground, aurora, bokeh, snow, frost, glitter ----------
+const GOLD = '242,196,109', WARM = '255,233,194', ROSE = '226,92,112', ICE = '191,224,245', EMER = '52,190,140', WHITE = '255,255,255';
+const SPR = {};
+function sprite(c, soft) { // an out-of-focus light (flat disc, brighter rim) or a soft blurred flake
+  const k = c + soft; if (SPR[k]) return SPR[k];
+  const s = document.createElement('canvas'); s.width = s.height = 128; const x = s.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 63);
+  if (soft) { gr.addColorStop(0, `rgba(${c},1)`); gr.addColorStop(.35, `rgba(${c},.55)`); gr.addColorStop(1, `rgba(${c},0)`); }
+  else { gr.addColorStop(0, `rgba(${c},.5)`); gr.addColorStop(.72, `rgba(${c},.6)`); gr.addColorStop(.87, `rgba(${c},.85)`); gr.addColorStop(.95, `rgba(${c},.3)`); gr.addColorStop(1, `rgba(${c},0)`); }
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return SPR[k] = s;
+}
+function bokeh(g, w, h, t, n, cols, add, seed) {
+  const m = Math.min(w, h); g.save(); if (add) g.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < n; k++) {
+    const q = seed + k * 3.17, r = m * (.04 + rnd(q) * .11), L = h + 4 * r;
+    const x = rnd(q + 1.3) * w + Math.sin(t * .11 + k) * m * .05, y = mod(rnd(q + 2.9) * L - t * (3 + rnd(q + 4.1) * 7), L) - 2 * r;
+    g.globalAlpha = (.09 + rnd(q + 5.3) * .13) * (.65 + .35 * Math.sin(t * .6 + k * 1.7)) * (add ? 1 : .7);
+    g.drawImage(sprite(cols[k % cols.length], 0), x - r, y - r, 2 * r, 2 * r);
+  }
+  g.restore();
+}
+function aurora(g, w, h, t, cols) { // slow curtains of light, drawn as soft vertical strips
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const H = h * .32, st = 6;
+  cols.forEach((c, k) => {
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, `rgba(${c},0)`); gr.addColorStop(.62, `rgba(${c},.09)`); gr.addColorStop(.88, `rgba(${c},.17)`); gr.addColorStop(1, `rgba(${c},0)`);
+    g.fillStyle = gr;
+    for (let x = 0; x < w; x += st) {
+      const y = h * (.02 + k * .08) + Math.sin(x * .0065 + t * .12 + k * 2.1) * h * .05 + Math.sin(x * .019 - t * .2 + k) * h * .014;
+      g.globalAlpha = .6 + .4 * Math.sin(x * .045 + t * .35 + k * 3) * Math.sin(x * .011 - t * .17);
+      g.translate(0, y); g.fillRect(x, 0, st + .5, H); g.translate(0, -y);
+    }
+  });
+  g.restore();
+}
+function snowFar(g, w, h, t, n) { // small, sharp, slow: the far layer, behind the scene
+  g.save(); g.fillStyle = '#FFFFFF';
+  for (let k = 0; k < n; k++) {
+    const q = k * 1.91 + .3, sp = 10 + rnd(q) * 18, r = .6 + rnd(q + 1.1) * 1.1;
+    const x = mod(rnd(q + 2.3) * w + Math.sin(t * .5 + k) * 10 + t * 4, w + 4) - 2, y = mod(rnd(q + 3.7) * (h + 8) + t * sp, h + 8) - 4;
+    g.globalAlpha = .3 + rnd(q + 4.9) * .5; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  }
+  g.restore();
+}
+function spark(g, x, y, r) { g.beginPath(); g.moveTo(x, y - r); g.quadraticCurveTo(x, y, x + r, y); g.quadraticCurveTo(x, y, x, y + r); g.quadraticCurveTo(x, y, x - r, y); g.quadraticCurveTo(x, y, x, y - r); g.fill(); }
+function glitter(g, w, h, t, n, t0) { // gold and silver flakes that catch the light as they turn
+  const tt = t - t0; if (tt < 0 || tt > 6) return;
+  const cols = ['#F2C46D', '#FFE3A3', '#D9A441', '#E9EEF3', '#C3CCD6', '#FFFFFF'];
+  for (let i = 0; i < n; i++) {
+    const vx = (rnd(i) - .5) * w * 1.5, vy = -(.5 + rnd(i + 1)) * h * .95, k = tt * .55;
+    const x = w / 2 + vx * k + Math.sin(tt * 2.4 + i) * 5 * tt, y = h * .42 + vy * k + .5 * h * 1.05 * k * k;
+    if (y > h + 20) continue;
+    const rot = tt * (3 + rnd(i + 2) * 6) + i, shine = Math.abs(Math.cos(rot * 1.6));
+    g.globalAlpha = cl(1.6 - tt * .3, 0, 1) * (.3 + .7 * shine); g.fillStyle = cols[i % 6];
+    if (i % 6 === 5) spark(g, x, y, 2.5 + 3 * shine);
+    else { g.save(); g.translate(x, y); g.rotate(rot); g.fillRect(-2, -1.2, 3.5 + rnd(i + 3) * 3, 2.4); g.restore(); }
+  }
+  g.globalAlpha = 1;
+}
+function paint(s, g, w, h, t, b) { amb(s, g, w, h, t); s.fx(g, w, h, t, b); }
+function amb(s, g, w, h, t) {
+  const a = s.a || {};
+  if (a.gr) { const gr = g.createLinearGradient(0, 0, w * .35, h); gr.addColorStop(0, a.gr[0]); gr.addColorStop(1, a.gr[1]); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+  if (a.au) aurora(g, w, h, t, a.au);
+  if (a.bk) bokeh(g, w, h, t, a.bk, a.bc || [GOLD, WARM, ROSE], a.add !== 0, s.seed);
+  if (a.sn !== 0) snowFar(g, w, h, t, Math.round(w * h / 8000 * (a.sn || 1)));
+}
+// frost ferns for the transitions: fine needles with side branches, a few variants stamped many times
+const FERN = [0, 1, 2, 3, 4].map(v => {
+  const s = document.createElement('canvas'); s.width = s.height = 96; const x = s.getContext('2d'); x.translate(48, 48); x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineCap = 'round';
+  const arms = 3 + Math.floor(rnd(v * 7.1) * 3);
+  for (let a = 0; a < arms; a++) {
+    const L = 18 + rnd(v * 3 + a * 1.7) * 26; x.save(); x.rotate(rnd(v * 5 + a * 2.3) * TAU); x.lineWidth = 1.1; x.beginPath(); x.moveTo(0, 0); x.lineTo(L, 0);
+    for (let j = 1; j < 6; j++) { const p = L * j / 6, bl = (L - p) * .45 * (.6 + .4 * rnd(v + a + j * .7)); x.moveTo(p, 0); x.lineTo(p + bl * .5, -bl * .87); x.moveTo(p, 0); x.lineTo(p + bl * .5, bl * .87); }
+    x.stroke(); x.restore();
+  }
+  return s;
+});
+const bez = (a, b, c, e) => x => { let u = x; for (let i = 0; i < 8; i++) { const X = 3 * a * u * (1 - u) ** 2 + 3 * c * u * u * (1 - u) + u ** 3 - x, dX = 3 * a * (1 - u) ** 2 + 6 * (c - a) * u * (1 - u) + 3 * (1 - c) * u * u; if (Math.abs(X) < 1e-4 || !dX) break; u = cl(u - X / dX, 0, 1); } return 3 * b * u * (1 - u) ** 2 + 3 * e * u * u * (1 - u) + u ** 3; };
+const wipeE = bez(.75, 0, .2, 1); // same curve as the CSS wipe
+
+const crew = { P: null };
+const SPINE = [{ bg: '#B3243B', band: '#F2C46D', ink: '#FFF4EC' }, { bg: '#E9DFC6', band: '#B8862F', ink: '#3A0D1F' }, { bg: '#1F5C47', band: '#F2C46D', ink: '#FFF4EC' }, { bg: '#C9932E', band: '#5A1020', ink: '#2A0B14' }, { bg: '#2B3F73', band: '#E9DFC6', ink: '#FFF4EC' }, { bg: '#7A1430', band: '#F2C46D', ink: '#FFF4EC' }];
+const MC = ['#3A0A18', '#7A1430', '#B3243B', '#D97A86', '#FFFFFF', '#C9932E'];
+const ALL = [
+{ bg: '#0A1430', ink: '#F6F2EA', dur: 0, when: () => !raw, a: { gr: ['#0E1A3F', '#060C22'], au: [EMER, ICE], bk: 12 }, // the homepage: no data, so the demo plays after it
+  html: `<p class="k r" ${d(.2)}>Claude Wrapped</p>
+  <div class="h r z" style="--d:.35s;color:#F2C46D">${D.year}</div>
+  <p class="t r" style="--d:.6s;font-size:min(7cqw,3.7cqh)">Your year with Claude Code, as a story you can share.</p>
+  <div class="sp"></div>
+  <div class="term cmd r" ${d(.9)}><code id="cmd">${INSTALL}</code></div>
+  <button class="btn big r" ${d(1)} id="copy">Copy</button>
+  <p class="n r" ${d(1.1)}>Paste it in a terminal. macOS, Linux or WSL, with Python&nbsp;3.</p>
+  <p class="p r" ${d(1.2)}><b>Nothing leaves your computer.</b> Free and open source.</p>
+  <div class="row r" ${d(1.4)}><a class="btn big ghost" href="${REPO}" target="_blank" rel="noopener">View on GitHub</a><button class="btn big ghost" id="peek">Watch a demo</button></div>`,
+  fx(g, w, h, t) { glitter(g, w, h, t, 120, .6); } },
+{ bg: '#0A1430', ink: '#F6F2EA', dur: 7500, a: { gr: ['#0E1A3F', '#060C22'], au: [EMER, ROSE], bk: 12 },
+  html: `<p class="k r" ${d(.2)}>Hey ${D.name}.</p><div class="sp"></div>
+  <div class="h r z" style="--d:.5s;color:#F2C46D;font-size:min(29cqw,15cqh)">${D.year}</div>
+  <p class="t r" ${d(.8)}>was a big year for you and Claude.</p>
+  <p class="p r" ${d(1.1)}>Tap right for next, left for back, hold to pause.</p>
+  <span class="chip r pulse" style="--d:1.4s;background:#F2C46D;color:#0A1430">Let's go →</span>`,
+  fx(g, w, h, t) {
+    const m = Math.min(w, h), cx = w / 2, cy = h * .34, k = back(t / 1.3);
+    const glow = g.createRadialGradient(cx, cy, 0, cx, cy, m * .45); glow.addColorStop(0, `rgba(${GOLD},${.32 * k})`); glow.addColorStop(1, `rgba(${GOLD},0)`); g.fillStyle = glow; g.fillRect(0, 0, w, h);
+    const cols = ['#BFE0F5', '#F2C46D', '#F6F2EA', '#E25C70'];
+    for (let i = 0; i < 90; i++) {
+      const r = m * (.18 + rnd(i) * .62), a = rnd(i + 9) * TAU + t * (.04 + rnd(i + 3) * .14) * (i % 2 ? 1 : -1);
+      g.globalAlpha = .35 + .5 * Math.abs(Math.sin(t * 1.5 + i)); g.fillStyle = cols[i % 4];
+      g.beginPath(); g.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r * .85, 1.2 + rnd(i + 5) * 2.8, 0, TAU); g.fill();
+    }
+    g.globalAlpha = 1; g.save(); g.translate(cx, cy); g.rotate(t * .22); g.lineCap = 'round'; g.lineWidth = m * .05;
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, L = m * .25 * k * (.7 + .3 * Math.sin(t * 2.1 + i * 1.7)); g.strokeStyle = i % 2 ? '#F2C46D' : '#FFE3A3'; g.beginPath(); g.moveTo(Math.cos(a) * m * .045, Math.sin(a) * m * .045); g.lineTo(Math.cos(a) * L, Math.sin(a) * L); g.stroke(); }
+    g.restore();
+    g.fillStyle = '#FFF8E8'; g.globalAlpha = .5 + .5 * Math.sin(t * 2.3); spark(g, cx, cy, m * .035 * k); g.globalAlpha = 1;
+  } },
+{ bg: '#8C1430', ink: '#FFF4EC', gl: '#FFD98A', dur: 7500, a: { gr: ['#9E1A3A', '#650D23'], bk: 10, bc: [GOLD, WARM] },
+  html: `<p class="k r" ${d(.2)}>You sent Claude</p>
+  <div class="h r z" style="--d:.35s">${cnt(D.prompts)}</div>
+  <p class="t r" ${d(.6)}>prompts. Every dot below is one of them.</p>
+  <div class="sp"></div>
+  <div class="row"><div class="tile r" style="--d:2.4s;background:#0A1430;color:#F6F2EA"><b>${f(D.sessions)}</b><span>sessions</span></div><div class="tile r" style="--d:2.55s;background:#F6F1E7;color:#3A0D1F"><b>${D.days} days</b><span>${D.perDay} prompts each, since ${D.since}</span></div></div>`,
+  fx(g, w, h, t) {
+    const N = D.prompts, top = h * .45, H = h * .33, pad = w * .07, W = w - 2 * pad;
+    const cell = Math.sqrt(W * H / N), cols = Math.floor(W / cell), s = Math.max(1, cell * .64);
+    const n = Math.floor(N * ease(t / 2.4)); g.fillStyle = '#F2C46D';
+    for (let i = 0; i < n; i++) g.fillRect(pad + (i % cols) * cell, top + Math.floor(i / cols) * cell, s, s);
+    g.fillStyle = '#FFF8E8'; const fr = Math.floor(t * 4);
+    for (let j = 0; j < 60; j++) { const i = Math.floor(rnd(j + fr * 61) * n); g.fillRect(pad + (i % cols) * cell - .5, top + Math.floor(i / cols) * cell - .5, s + 1, s + 1); }
+  } },
+{ bg: '#0D1B3E', ink: '#F6F2EA', dur: 8000, a: { gr: ['#112450', '#08122B'], bk: 6 },
+  html: `<p class="k r" ${d(.2)}>You and your agents</p>
+  <p class="t r" ${d(.35)}>You did the talking. Your crew did the legwork.</p>
+  <div class="sp"></div>
+  <div class="row"><div class="tile r" style="--d:1.8s;background:#BFE0F5;color:#0A1430"><span>You</span><b>${D.tokens.toFixed(1)}B</b><span>tokens · ${f(D.youTools)} tool calls</span></div><div class="tile r" style="--d:1.95s;background:#B81F38;color:#FFF4EC"><span>Your agents</span><b>${D.agentTok}B</b><span>tokens · ${f(D.agentTools)} tool calls</span></div></div>
+  <p class="n r" ${d(2.2)}>${f(D.agents)} sub-agents, plus ${f(D.scripted)} runs on autopilot.</p>`,
+  fx(g, w, h, t) {
+    const m = Math.min(w, h * .6), cx = w / 2, cy = h * .5, k = back(t / 1.1), tilt = -.22;
+    for (let i = 0; i < 110; i++) { g.globalAlpha = .15 + .6 * Math.abs(Math.sin(t * .8 + i)); g.fillStyle = '#F6F2EA'; g.fillRect(rnd(i) * w, rnd(i + 50) * h, 1.4, 1.4); }
+    g.globalAlpha = 1;
+    const P = (r, a) => { const x = Math.cos(a) * m * r * k, y = Math.sin(a) * m * r * .38 * k; return [cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt), Math.sin(a)]; };
+    g.strokeStyle = 'rgba(191,224,245,.22)'; g.lineWidth = 1;
+    [.25, .34, .45].forEach(r => { g.beginPath(); g.ellipse(cx, cy, m * r * k, m * r * .38 * k, tilt, 0, TAU); g.stroke(); });
+    const sats = [];
+    for (let i = 0; i < 64; i++) sats.push({ p: P(.25 + rnd(i) * .03, t * (.9 + rnd(i + 2) * .5) + i / 64 * TAU), r: 2.2, c: '#F6F2EA' });
+    for (let i = 0; i < 3; i++) sats.push({ p: P(.34, t * .5 + i * .5), r: m * .022, c: '#F2C46D', sq: 1, l: i === 1 ? 'scripts' : '' });
+    sats.push({ p: P(.45, -t * .3 + 2), r: m * .03, c: '#E25C70', sq: 1, l: '' });
+    const lab = sats[10]; lab.l = 'sub-agents';
+    const drawSat = s => { g.fillStyle = s.c; if (s.sq) { rr(g, s.p[0] - s.r, s.p[1] - s.r, s.r * 2, s.r * 2, 3); g.fill(); } else { g.beginPath(); g.arc(s.p[0], s.p[1], s.r, 0, TAU); g.fill(); }
+      if (s.l) { g.fillStyle = '#F6F2EA'; g.font = '700 12px Archivo,system-ui'; g.textAlign = 'center'; g.fillText(s.l, s.p[0], s.p[1] - s.r - 8); } };
+    sats.filter(s => s.p[2] < 0).forEach(drawSat);
+    const R = m * .13 * k, gr = g.createRadialGradient(cx, cy, R * .2, cx, cy, R * 2.6);
+    gr.addColorStop(0, 'rgba(255,233,194,.5)'); gr.addColorStop(.5, 'rgba(191,224,245,.18)'); gr.addColorStop(1, 'rgba(191,224,245,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 2.6, 0, TAU); g.fill();
+    const g2 = g.createRadialGradient(cx - R * .35, cy - R * .35, R * .1, cx, cy, R);
+    g2.addColorStop(0, '#FFFFFF'); g2.addColorStop(.6, '#D7EAF6'); g2.addColorStop(1, '#86B9DD'); g.fillStyle = g2; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill();
+    g.fillStyle = '#0A1430'; g.font = '900 16px Archivo,system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('you', cx, cy); g.textBaseline = 'alphabetic';
+    sats.filter(s => s.p[2] >= 0).forEach(drawSat);
+  } },
+{ bg: '#0C3327', ink: '#F6F2EA', dur: 7000, a: { gr: ['#103D2F', '#07241B'], bk: 10, bc: [GOLD, WARM] },
+  html: `<p class="k r" ${d(.2)}>Your hottest month</p>
+  <div class="h xs r z" style="--d:.35s;color:#F2C46D">${ML[HOT]}</div>
+  <p class="p r" ${d(.6)}><b>${f(D.months[HOT])} prompts.</b> ${ML[M2]} was ${f(D.months[HOT] - D.months[M2])} behind. ${ML[W3]} to ${ML[W3 + 2]}: ${Math.round(m3(W3) / D.prompts * 100)}% of your year.</p>`,
+  fx(g, w, h, t) {
+    const v = D.months, M = mx(v), pad = w * .07, base = h * .88, H = h * .44, bw = (w - 2 * pad) / 12;
+    g.textAlign = 'center'; g.font = '700 12px Archivo,system-ui';
+    for (let i = 0; i < 12; i++) {
+      const k = ease((t - .3 - i * .07) / 1), bh = Math.max(3, v[i] / M * H * k * (1 + .04 * Math.sin(t * 5 + i * .9)));
+      const x = pad + i * bw + bw * .12, ww = bw * .76, hot = i === HOT;
+      if (hot) { g.shadowColor = '#F2C46D'; g.shadowBlur = 30; }
+      const gr = g.createLinearGradient(0, base - bh, 0, base); gr.addColorStop(0, hot ? '#FFE3A3' : '#D6E7DF'); gr.addColorStop(1, hot ? '#C9932E' : 'rgba(214,231,223,.22)');
+      g.fillStyle = gr; rr(g, x, base - bh, ww, bh, 6); g.fill(); g.shadowBlur = 0;
+      const cy = base - bh - 9 - 7 * Math.abs(Math.sin(t * 2.6 + i));
+      g.fillStyle = hot ? '#FFE3A3' : 'rgba(246,242,234,.75)'; rr(g, x, cy, ww, 4, 2); g.fill();
+      if (hot && k > .98) { g.fillStyle = '#FFF8E8'; g.globalAlpha = .55 + .45 * Math.sin(t * 3.1); spark(g, x + ww * .85, cy - 6, 4 + 3 * Math.abs(Math.sin(t * 1.7))); g.globalAlpha = 1; }
+      g.fillStyle = 'rgba(246,242,234,.7)'; g.fillText('JFMAMJJASOND'[i], x + ww / 2, base + 18);
+    }
+  } },
+{ bg: '#2B0C1E', ink: '#F6F2EA', dur: 7500, a: { gr: ['#3A1027', '#1A0612'], bk: 10, bc: [GOLD, WARM, ROSE] },
+  html: `<p class="k r" ${d(.2)}>Your busiest time of day</p>
+  <div class="h r z" style="--d:.35s;color:#FFD98A">${hl(PK)}</div>
+  <p class="p r" ${d(.6)}><b>${f(D.hours[PK])} prompts</b> in that one hour.${PK >= 12 && PK < 18 ? ' The afternoon engine.' : ''}</p>
+  <div class="sp"></div>
+  <div class="row"><div class="tile r" style="--d:2s;background:#F2C46D;color:#1E1406"><span>Latest night</span><b>${D.latest[0]}</b><span>${D.latest[1]}</span></div><div class="tile r" style="--d:2.15s;background:#F6F1E7;color:#2B0C1E"><span>Quietest hour</span><b>${hl(QH)}</b><span>${f(D.hours[QH])} prompts all year</span></div></div>`,
+  fx(g, w, h, t) {
+    const v = D.hours, M = mx(v), cx = w / 2, cy = h * .585, R = Math.min(w * .36, h * .175), r0 = R * .3;
+    g.lineCap = 'round';
+    for (let i = 0; i < 24; i++) {
+      const a = i / 24 * TAU - Math.PI / 2, k = ease((t - .3 - i * .03) / .9), L = r0 + (R - r0) * v[i] / M * k;
+      if (i === PK) { g.shadowColor = '#FFD98A'; g.shadowBlur = 20; }
+      g.strokeStyle = i === PK ? '#FFD98A' : 'rgba(241,225,188,.78)'; g.lineWidth = Math.max(3, R * .085);
+      g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * L, cy + Math.sin(a) * L); g.stroke(); g.shadowBlur = 0;
+    }
+    g.fillStyle = 'rgba(241,225,188,.12)'; g.beginPath(); g.arc(cx, cy, r0 * .82, 0, TAU); g.fill();
+    const ta = PK / 24 * TAU - Math.PI / 2, ha = -Math.PI / 2 + (ta + Math.PI / 2) * ease((t - .4) / 1.8);
+    g.strokeStyle = '#FFD98A'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(ha) * r0 * .78, cy + Math.sin(ha) * r0 * .78); g.stroke();
+    g.fillStyle = '#FFD98A'; g.beginPath(); g.arc(cx, cy, 5, 0, TAU); g.fill();
+    if (t > 2.2) { const p = ((t - 2.2) % 1.6) / 1.6, tip = R + 4; g.strokeStyle = `rgba(255,217,138,${1 - p})`; g.lineWidth = 2; g.beginPath(); g.arc(cx + Math.cos(ta) * tip * .95, cy + Math.sin(ta) * tip * .95, 6 + p * 22, 0, TAU); g.stroke(); }
+    labelHours(g, cx, cy, R, 'rgba(246,242,234,.7)');
+  } },
+{ bg: '#EEF2F5', ink: '#0B231C', gl: '#D9A441', dur: 7500, a: { gr: ['#F6F9FA', '#E1E9EE'], bk: 7, bc: [GOLD], add: 0, sn: 0 },
+  html: `<p class="k r" ${d(.2)}>Your longest streak</p>
+  <div style="display:flex;align-items:baseline;gap:3cqw"><div class="h r z" style="--d:.35s;font-size:min(40cqw,20cqh)">${cnt(D.streak)}</div><p class="t r" ${d(.6)}>days</p></div>
+  <p class="p r" ${d(.8)}>${long(D.streakFrom)} to ${long(D.streakFrom + D.streak - 1)}, every single day.${run > 0 && runFrom !== D.streakFrom ? ` A new run started ${long(runFrom)}. Don't break it.` : ''}</p>
+  <div class="sp"></div>
+  <div class="row"><div class="tile r" style="--d:2.6s;background:#0B231C;color:#F2C46D"><span>Best day</span><b>${D.best[1]}</b><span>prompts on ${D.best[0]}</span></div><div class="tile r" style="--d:2.75s;background:#8C1430;color:#FFF4EC"><span>Favourite day</span><b>${WDS[argmax(wk)]}</b><span>weekends: ${D.weekend}%</span></div></div>`,
+  fx(g, w, h, t) {
+    const start = first - ((first + OFF) % 7), weeks = Math.ceil((end - start + 1) / 7);
+    const pad = w * .06, cell = (w - 2 * pad) / weeks, sz = cell * .8, top = h * .56;
+    const shown = start + (end - start + 1) * ease((t - .4) / 2.2);
+    g.font = '700 11px Archivo,system-ui'; g.textAlign = 'left'; g.fillStyle = 'rgba(11,35,28,.6)';
+    for (let mo = dt(first).getUTCMonth(); mo <= dt(end).getUTCMonth(); mo += 2) { const dd = Math.round((Date.UTC(D.year, mo, 1) - base) / DAY); g.fillText(MS[mo], pad + Math.floor((dd - start) / 7) * cell, top - 8); }
+    for (let dd = start; dd <= end; dd++) {
+      if (dd > shown) break;
+      const n = D.day[dd] || 0, x = pad + Math.floor((dd - start) / 7) * cell, y = top + ((dd + OFF) % 7) * cell;
+      g.globalAlpha = n ? .4 + .6 * Math.min(1, n / 160) : 1;
+      g.fillStyle = !n ? 'rgba(11,35,28,.1)' : dd >= D.streakFrom && dd < D.streakFrom + D.streak ? '#E8702A' : '#0B231C';
+      rr(g, x, y, sz, sz, sz * .28); g.fill();
+    }
+    g.globalAlpha = 1;
+    if (t > 2.6) { const dd = D.streakFrom + Math.floor(((t - 2.6) * 24) % D.streak), x = pad + Math.floor((dd - start) / 7) * cell + sz / 2, y = top + ((dd + OFF) % 7) * cell + sz / 2;
+      g.shadowColor = '#FFB84D'; g.shadowBlur = 18; g.fillStyle = '#FFD27A'; g.beginPath(); g.arc(x, y, sz * .55, 0, TAU); g.fill(); g.shadowBlur = 0; }
+    g.fillStyle = '#0B231C'; g.font = '700 12px Archivo,system-ui'; g.fillText('orange = the streak', pad, top + 7 * cell + 18);
+  } },
+{ bg: '#060C1E', ink: '#F6F2EA', gl: '#FFFFFF', dur: 7500, a: { gr: ['#0A1430', '#03070F'], au: [EMER, ICE], bk: 5 },
+  html: `<p class="k r" ${d(.2)}>Your tokens</p><div class="sp"></div>
+  <div class="h r z" style="--d:.4s;color:#BFE0F5">${cnt(D.tokens, { dec: 1, suf: 'B' })}</div>
+  <p class="t r" ${d(.7)}>tokens went through Claude for you.</p>
+  <p class="p r" ${d(.95)}>${D.cache}% of them came straight from cache.${D.cache >= 80 ? ' Thrifty.' : ''}</p>
+  <div class="sp"></div>
+  <div class="row"><div class="tile r" style="--d:1.8s;background:#BFE0F5;color:#0A1430"><span>Claude wrote you</span><b>${D.written}M</b><span>about ${D.novels} novels</span></div><div class="tile r" style="--d:1.95s;background:#F2C46D;color:#1E1406"><span>Your crew added</span><b>+${D.agentTok}B</b><span>sub-agents and scripted runs</span></div></div>
+  ${D.tokWindow ? `<p class="n r" ${d(2.2)}>${D.tokWindow}.</p>` : ''}`,
+  fx(g, w, h, t) {
+    const ch = '01abcdefghijklmnopqrstuvwxyz{}<>/=+*#agentopus', cw = 18, cols = Math.ceil(w / cw);
+    g.font = '600 14px ui-monospace,Menlo,monospace'; g.textAlign = 'center';
+    for (let c = 0; c < cols; c++) {
+      const sp = 30 + rnd(c) * 66, len = 6 + Math.floor(rnd(c + 7) * 16), tot = h + len * 18, y0 = ((t * sp + rnd(c + 3) * tot) % tot) - len * 18;
+      for (let j = 0; j < len; j++) {
+        const y = y0 + j * 18; if (y < -20 || y > h + 20) continue;
+        g.fillStyle = j === len - 1 ? 'rgba(255,255,255,.6)' : `rgba(191,224,245,${(j / len) * .26})`;
+        g.fillText(ch[Math.floor(rnd(c * 31 + j + Math.floor(t * 3 + c)) * ch.length)], c * cw + cw / 2, y);
+      }
+    }
+  } },
+{ bg: '#121C4C', ink: '#FFFFFF', dur: 7500, a: { gr: ['#1A2560', '#0B1234'], bk: 9 },
+  html: `<p class="k r" ${d(.2)}>When you burn tokens</p>
+  <div class="h r z" style="--d:.35s;color:#F2C46D">${hl(TK)}</div>
+  <p class="p r" ${d(.6)}><b>${D.tokHour[TK]} billion of your tokens</b> in that hour${lag === 1 ? ', an hour after your prompt peak' : lag > 1 && lag < 7 ? `, ${lag} hours after your prompt peak` : ''}.${sum(D.agTokHour || []) > 0 ? ` Your crew (orange) peaks at ${hl(AK)}.` : ''}</p>
+  <div class="sp"></div>
+  <div class="row"><div class="tile r" style="--d:2s;background:#F6F2EA;color:#121C4C"><span>9 AM to 6 PM</span><b>${Math.round(D.tokHour.slice(9, 18).reduce((a, b) => a + b) / D.tokHour.reduce((a, b) => a + b) * 100)}%</b><span>office hours, sort of</span></div><div class="tile r" style="--d:2.15s;background:#F2C46D;color:#1E1406"><span>Midnight to 6 AM</span><b>${D.tokHour.slice(0, 6).reduce((a, b) => a + b).toFixed(1)}B</b><span>+${(D.agTokHour || [0]).slice(0, 6).reduce((a, b) => a + b, 0).toFixed(1)}B from your crew</span></div></div>`,
+  fx(g, w, h, t) {
+    const v = D.tokHour, a2 = D.agTokHour || v.map(() => 0), M = mx(v.map((x, i) => x + a2[i])), cx = w / 2, cy = h * .585, R = Math.min(w * .34, h * .175), r0 = R * .2;
+    if (g.createConicGradient) { const cg = g.createConicGradient(t * .9, cx, cy); cg.addColorStop(0, 'rgba(255,217,138,.22)'); cg.addColorStop(.12, 'rgba(255,217,138,0)'); cg.addColorStop(1, 'rgba(255,217,138,0)'); g.fillStyle = cg; g.beginPath(); g.arc(cx, cy, R * 1.12, 0, TAU); g.fill(); }
+    for (let i = 0; i < 24; i++) {
+      const a0 = i / 24 * TAU - Math.PI / 2 - TAU / 48, a1 = a0 + TAU / 24 * .84, k = back((t - .3 - i * .035) / .9), r = r0 + (R - r0) * v[i] / M * k, r2 = r + (R - r0) * a2[i] / M * back((t - 1.2 - i * .035) / .9);
+      if (r2 > r) { g.fillStyle = '#EE7A35'; g.beginPath(); g.arc(cx, cy, r2, a0, a1); g.arc(cx, cy, Math.max(r0, r), a1, a0, true); g.closePath(); g.fill(); }
+      if (i === TK) { g.shadowColor = '#F2C46D'; g.shadowBlur = 22; }
+      g.fillStyle = i === TK ? '#F2C46D' : `rgba(255,255,255,${.3 + .65 * v[i] / M})`;
+      g.beginPath(); g.arc(cx, cy, Math.max(r0, r), a0, a1); g.arc(cx, cy, r0, a1, a0, true); g.closePath(); g.fill(); g.shadowBlur = 0;
+    }
+    labelHours(g, cx, cy, R, 'rgba(255,255,255,.75)');
+  } },
+{ bg: '#F1E1BC', ink: '#3A0A18', gl: '#FFFDF5', dur: 7500, a: { gr: ['#F7EBCD', '#E8D19F'], bk: 7, bc: [WHITE, GOLD], add: 0, sn: 0 },
+  html: `<p class="k r" ${d(.2)}>Your top model</p>
+  <div class="h m r z" style="--d:.35s">${D.models[0][0]}</div>
+  <p class="p r" ${d(.6)}>${D.models[0][1]}% of your tokens. You have taste.</p>
+  <div class="sp"></div>
+  <div class="leg r" ${d(1.8)}>${D.models.map((m, i) => `<span><i style="background:${MC[i % 6]}"></i>${m[0]} ${m[1]}%</span>`).join('')}</div>`,
+  fx(g, w, h, t) {
+    const cx = w / 2, cy = h * .53, R = Math.min(w * .3, h * .16);
+    let a = -Math.PI / 2 + t * .12; const a0 = a, lim = TAU * ease((t - .3) / 1.6), tot = D.models.reduce((s, m) => s + m[1], 0);
+    let used = 0; g.lineWidth = R * .46;
+    D.models.forEach((m, i) => { const span = m[1] / tot * TAU; const draw = Math.max(0, Math.min(span, lim - used)) - .03; if (draw > 0) { g.strokeStyle = MC[i % 6]; g.beginPath(); g.arc(cx, cy, R, a, a + draw); g.stroke(); } a += span; used += span; });
+    if (t > 2) { const sa = a0 + (t - 2) * .9, x = cx + Math.cos(sa) * R, y = cy + Math.sin(sa) * R; g.fillStyle = '#FFF8E8'; g.globalAlpha = .55 + .45 * Math.sin(t * 2.7); spark(g, x, y, R * .12); g.globalAlpha = 1; }
+    g.fillStyle = '#3A0A18'; g.font = `900 ${Math.round(R * .5)}px Archivo,system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(Math.round(D.models[0][1] * ease((t - .3) / 1.6)) + '%', cx, cy); g.textBaseline = 'alphabetic';
+  } },
+{ bg: '#8C1430', ink: '#FFF4EC', gl: '#FFD98A', dur: 8000, a: { gr: ['#9E1A3A', '#650D23'], bk: 8, bc: [GOLD, WARM] }, when: () => D.agents > 0, reset() { crew.P = null; },
+  html: `<p class="k r" ${d(.2)}>Your crew</p>
+  <div class="h r z" style="--d:.35s">${cnt(D.agents)}</div>
+  <p class="t r" ${d(.6)}>sub-agents sent off to do your bidding.</p>
+  <div class="sp"></div>
+  <div class="tile r" style="--d:1.6s;background:#0A1430;color:#F6F2EA"><span>Most running at once</span><b style="font-size:min(15cqw,7.5cqh);color:#F2C46D">${D.atOnce}</b><span>${D.atOnceWhen}.${crowd[2] === 'AM' ? ' A morning stampede.' : ''}</span></div>
+  <div class="row"><div class="tile r" style="--d:1.8s;background:#F6F1E7;color:#3A0D1F"><span>Busiest day</span><b>${D.agentBusy[1]}</b><span>on ${D.agentBusy[0]}</span></div><div class="tile r" style="--d:1.95s;background:#F2C46D;color:#2A0B14"><span>Typical run</span><b>${D.agentRun}</b><span>median sub-agent</span></div></div>`,
+  fx(g, w, h, t) {
+    if (!crew.P || crew.w !== w || crew.h !== h) { crew.w = w; crew.h = h; crew.P = new Float32Array(D.agents * 2); for (let i = 0; i < D.agents; i++) { crew.P[i * 2] = rnd(i) * w; crew.P[i * 2 + 1] = rnd(i + 999) * h; } }
+    const P = crew.P; g.fillStyle = 'rgba(255,244,236,.5)';
+    for (let i = 0; i < D.agents; i++) {
+      let x = P[i * 2], y = P[i * 2 + 1]; const a = Math.sin(x * .011 + t * .35) * 1.7 + Math.cos(y * .009 - t * .28) * 1.7;
+      if (!RM) { x += Math.cos(a) * 1.1; y += Math.sin(a) * 1.1; if (x < 0) x += w; if (x > w) x -= w; if (y < 0) y += h; if (y > h) y -= h; P[i * 2] = x; P[i * 2 + 1] = y; }
+      g.fillRect(x, y, 2.2, 2.2);
+    }
+    const cx = w * .5, cy = h * .52, rr0 = Math.min(w, h) * .11 * ease(t / 1.2);
+    g.strokeStyle = 'rgba(255,244,236,.45)'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, rr0 * 1.35, 0, TAU); g.stroke();
+    for (let i = 0; i < D.atOnce; i++) { const a = i / D.atOnce * TAU + t * 1.1, r = rr0 * (1 + .14 * Math.sin(t * 2.5 + i)); g.shadowColor = '#FFD98A'; g.shadowBlur = 12; g.fillStyle = '#FFD98A'; g.beginPath(); g.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 5, 0, TAU); g.fill(); }
+    g.shadowBlur = 0; g.fillStyle = '#FFF4EC'; g.font = '900 20px Archivo,system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(D.atOnce + ' at once', cx, cy); g.textBaseline = 'alphabetic';
+  } },
+{ bg: '#06201A', ink: '#F6F2EA', dur: 7500, a: { gr: ['#0A2A21', '#04140F'], bk: 8, bc: [GOLD, WARM] }, when: () => D.agents > 0,
+  html: `<p class="k r" ${d(.2)}>When you send the crew</p>
+  <div class="h r z" style="--d:.35s;color:#F2C46D">${hl(AH)}</div>
+  <p class="p r" ${d(.6)}><b>${D.agHour[AH]} sub-agents</b> launched at ${AH % 12 || 12} o'clock.${AH === 12 ? ' Lunch break? Not for them.' : ''}</p>
+  <div class="sp"></div>
+  <div class="row"><div class="tile r" style="--d:2s;background:#B81F38;color:#FFF4EC"><span>Biggest crowd</span><b>${crowdH}: ${D.atOnce}</b><span>running at once</span></div><div class="tile r" style="--d:2.15s;background:#BFE0F5;color:#0A1430"><span>Night shift</span><b>${D.nightShift[0]}: ${D.nightShift[1]}</b><span>running at once</span></div></div>`,
+  fx(g, w, h, t) {
+    const v = D.agHour, M = mx(v), pad = w * .07, base = h * .72, H = h * .32, bw = (w - 2 * pad) / 24;
+    for (let i = 0; i < 24; i++) {
+      const k = ease((t - .3 - i * .03) / .9), bh = Math.max(2, v[i] / M * H * k), x = pad + i * bw + bw * .15, ww = bw * .7;
+      if (i === AH) { g.shadowColor = '#F2C46D'; g.shadowBlur = 18; }
+      g.fillStyle = i === AH ? '#F2C46D' : 'rgba(168,213,191,.7)'; rr(g, x, base - bh, ww, bh, 3); g.fill(); g.shadowBlur = 0;
+      const nd = Math.floor(v[i] / 10); g.fillStyle = '#FFE3A3';
+      for (let j = 0; j < nd; j++) { const p = ((t * 34 + j * 23 + i * 7) % Math.max(1, bh)), y = base - p; g.globalAlpha = .35 + .65 * (1 - p / Math.max(1, bh)); g.beginPath(); g.arc(x + ww / 2, y, 1.6, 0, TAU); g.fill(); }
+      g.globalAlpha = 1;
+    }
+    g.fillStyle = 'rgba(246,242,234,.7)'; g.font = '700 12px Archivo,system-ui'; g.textAlign = 'center';
+    [['midnight', 0], ['6 AM', 6], ['noon', 12], ['6 PM', 18]].forEach(([l, i]) => g.fillText(l, pad + i * bw + bw / 2, base + 18));
+  } },
+{ bg: '#A3192F', ink: '#FFF4EC', gl: '#FFD98A', dur: 8000, a: { gr: ['#B01E36', '#7A1026'], bk: 8, bc: [GOLD, WARM] },
+  html: `<p class="k r" ${d(.2)}>Your top genre</p>
+  <div class="h m r z" style="--d:.35s">${D.genres[0][0]}</div>
+  ${gAhead ? `<p class="p r" ${d(.6)}>Way ahead of ${D.genres[1][0]}.${gDocs ? ' Code first, docs a distant second.' : ''}</p>` : ''}
+  <div class="list" style="width:72%;margin-top:1cqh">${rows(D.genres, 'rgba(255,244,236,.14)', '#F2C46D')}</div>`,
+  fx(g, w, h, t) {
+    const R = Math.min(w * .5, h * .27), cx = w * .9, cy = h * .84, k = ease(t / 1);
+    g.save(); g.translate(cx + (1 - k) * R, cy); g.rotate(t * 1.9);
+    g.fillStyle = '#140A0D'; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1; for (let r = R * .36; r < R * .97; r += 4) { g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); }
+    g.fillStyle = '#F2C46D'; g.beginPath(); g.arc(0, 0, R * .32, 0, TAU); g.fill();
+    g.fillStyle = '#2A0B14'; g.font = `900 ${Math.round(R * .1)}px Archivo,system-ui`; g.textAlign = 'center'; g.fillText(un(D.genres[0][0]), 0, -R * .1); g.font = `600 ${Math.round(R * .06)}px Archivo,system-ui`; g.fillText('side A · ' + D.year, 0, R * .12);
+    g.fillStyle = '#A3192F'; g.beginPath(); g.arc(0, 0, R * .03, 0, TAU); g.fill(); g.restore();
+    g.fillStyle = 'rgba(255,236,200,.1)'; g.beginPath(); g.moveTo(cx + (1 - k) * R, cy); g.arc(cx + (1 - k) * R, cy, R, -2.4, -2.0); g.fill();
+  } },
+{ bg: '#0A1430', ink: '#F6F2EA', dur: 8000, a: { gr: ['#0E1A3F', '#060C22'], au: [EMER, ICE, ROSE], bk: 6 }, when: () => D.artistsUsed > 0,
+  html: ART ? `<p class="k r" ${d(.2)}>Your top artist</p>
+  <div class="h xs r z" style="--d:.35s;color:#F2C46D;font-size:min(10cqw,6cqh);font-stretch:100%">${ART[0]}</div>
+  <p class="p r" ${d(.6)}>${f(ART[1])} plays. ${D.artistsUsed > 1 ? `Your most-called plugin, out of ${D.artistsUsed}.` : 'Your one and only.'}</p>
+  <div class="list" style="margin-top:1cqh">${rows(D.artists, 'rgba(19,32,68,.92)', '#F2C46D')}</div>` : `<p class="k r" ${d(.2)}>Your top artists</p>
+  <div class="h r z" style="--d:.35s;color:#F2C46D">${cnt(D.artistsUsed)}</div>
+  <p class="t r" ${d(.55)}>plugins and servers on rotation.</p>
+  <p class="p r" ${d(.75)}>${f(D.artistCalls)} plays.</p>
+  <div class="list" style="margin-top:1cqh">${rows(D.artists, 'rgba(19,32,68,.92)', '#F2C46D')}</div>`,
+  fx(g, w, h, t) {
+    const cols = ['#F2C46D', '#E25C70', '#BFE0F5', '#6FD3A8'], y0 = h * .88;
+    g.save(); g.globalCompositeOperation = 'lighter'; g.lineWidth = 3; g.lineCap = 'round'; g.shadowBlur = 10;
+    for (let L = 0; L < 4; L++) {
+      g.strokeStyle = cols[L]; g.shadowColor = cols[L]; g.globalAlpha = .7; g.beginPath();
+      for (let x = 0; x <= w; x += 5) { const y = y0 + Math.sin(x * .018 * (1 + L * .35) + t * (1.6 + L * .5)) * h * .035 * (.5 + .5 * Math.sin(t * 1.2 + L + x * .004)) * ease(t / 1.2); x ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.stroke();
+    }
+    g.restore();
+  } },
+{ bg: '#D3E5F0', ink: '#0A1430', gl: '#FFFFFF', dur: 7500, a: { gr: ['#E1EEF6', '#C2D8E7'], bk: 6, bc: [WHITE], add: 0, sn: .6 }, when: () => D.skillsUsed > 0,
+  html: (SKL ? `<p class="k r" ${d(.2)}>Your top skill</p>
+  <div class="h m r z" style="--d:.35s">${SKL[0]}</div>
+  <p class="p r" ${d(.6)}>${f(SKL[1])} times${D.skillsUsed > 1 ? `, out of ${D.skillsUsed} skills` : ''}.</p>` : `<p class="k r" ${d(.2)}>You used</p>
+  <div style="display:flex;align-items:baseline;gap:3cqw"><div class="h r z" style="--d:.35s">${cnt(D.skillsUsed)}</div><p class="t r" ${d(.55)}>skill${D.skillsUsed > 1 ? 's' : ''}</p></div>
+  <p class="p r" ${d(.75)}>${f(D.skillCalls)} times in all.</p>`) + `
+  <div class="list" style="margin-top:1cqh">${rows(D.skills, 'rgba(255,255,255,.85)', '#0A1430')}</div>`,
+  fx(g, w, h, t) {
+    for (let i = 0; i < 46; i++) {
+      const sp = 22 + rnd(i) * 50, span = h * 1.25, y = h - ((t * sp + rnd(i + 4) * span) % span) + h * .1, x = rnd(i + 8) * w + Math.sin(t + i) * 12, s = 4 + rnd(i + 2) * 10;
+      g.save(); g.translate(x, y); g.rotate(t * (rnd(i + 6) - .5) * 2); g.fillStyle = i % 3 ? '#FFFFFF' : '#D9A441'; g.globalAlpha = .55 + .4 * Math.abs(Math.sin(t * 2.2 + i));
+      g.beginPath(); for (let j = 0; j < 8; j++) { const r = j % 2 ? s * .28 : s, a = j / 8 * TAU; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill(); g.restore();
+    }
+    g.globalAlpha = 1;
+  } },
+{ bg: '#F0C869', ink: '#1E1406', gl: '#FFFBEF', dur: 8000, a: { gr: ['#F6D486', '#E4B452'], bk: 7, bc: [WHITE], add: 0, sn: 0 }, when: () => D.slashUsed > 0,
+  html: (SL ? `<p class="k r" ${d(.2)}>Your top slash command</p>
+  <div class="h m r z" style="--d:.35s">${SL[0]}</div>
+  <p class="p r" ${d(.6)}>${f(SL[1])} times.${SL[0] === '/rename' ? ' Naming things really is the hard part.' : ''}</p>` : `<p class="k r" ${d(.2)}>Your slash commands</p>
+  <div style="display:flex;align-items:baseline;gap:3cqw"><div class="h r z" style="--d:.35s">${cnt(D.slashUsed)}</div><p class="t r" ${d(.55)}>command${D.slashUsed > 1 ? 's' : ''}</p></div>
+  <p class="p r" ${d(.75)}>${f(D.slashCalls)} times in all.</p>`) + `
+  <div class="term r" style="--d:.8s;margin-top:1cqh">${D.slash.map((s, i) => `<p style="--d:${1 + i * .45}s"><span style="color:#BFE0F5">$</span> ${isPriv(s) ? `<i style="opacity:.6">${s[0]}</i>` : s[0]} <span style="color:#F2C46D">×${f(s[1])}</span></p>`).join('')}</div>
+  <div class="sp"></div>${SL2 ? `<p class="p r" ${d(3.4)}>And ${SL2[0]} ${f(SL2[1])} times.${SL2[0] === '/permissions' ? ' Yes, you can.' : ''}</p>` : ''}`,
+  fx(g, w, h, t) {
+    g.font = '900 40px Archivo,system-ui'; g.fillStyle = 'rgba(30,20,6,.07)'; g.textAlign = 'center';
+    const s = 56, off = (t * 26) % s;
+    for (let y = -s; y < h + s; y += s) for (let x = -s; x < w + s; x += s) g.fillText('/', x + off, y + off + ((x / s) % 2 ? s / 2 : 0));
+  } },
+{ bg: '#0E3A2C', ink: '#F6F2EA', gl: '#FFD98A', dur: 8500, a: { gr: ['#11402F', '#082A1F'], bk: 10, bc: [GOLD, WARM] },
+  html: `<p class="k r" ${d(.2)}>The swear jar</p>
+  <div style="display:flex;align-items:baseline;gap:3cqw"><div class="h r z" style="--d:.35s">${cnt(D.swearTotal)}</div><p class="t r" ${d(.55)}>swears</p></div>
+  <p class="p r" ${d(.75)}>in ${f(D.typed)} typed prompts. At 10 cents each the jar holds <b>€${(D.swearTotal / 10).toFixed(2)}</b>.</p>
+  <div class="list" style="width:58%;margin-top:1cqh">${rows(D.swears, '#062019', '#F2C46D', 'color:#F6F2EA;padding-block:min(1.6cqh,9px)')}</div>
+  <div class="sp"></div>
+  <p class="p r" style="--d:2s;width:56%"><b>"please" ${D.please} times.</b> "thanks" ${D.thanks}. Claude noticed.</p>`,
+  fx(g, w, h, t) {
+    const jw = Math.min(w * .38, h * .22), jh = jw * 1.35, cx = w * .78, bot = h * .93, left = cx - jw / 2, topY = bot - jh, N = D.swearTotal;
+    const r = Math.sqrt(.8 * jh * (jw - 8) / (3.5 * Math.max(1, N))), colsN = Math.max(1, Math.floor((jw - 8) / (2 * r)));
+    const glass = g.createLinearGradient(left, 0, left + jw, 0); glass.addColorStop(0, 'rgba(220,240,255,.12)'); glass.addColorStop(.5, 'rgba(220,240,255,.03)'); glass.addColorStop(1, 'rgba(220,240,255,.1)');
+    g.fillStyle = glass; rr(g, left, topY, jw, jh, jw * .14); g.fill();
+    let landed = 0;
+    for (let i = 0; i < N; i++) {
+      const ti = .5 + i * .022, p = cl((t - ti) / .55, 0, 1); if (p <= 0) break; if (p >= 1) landed++;
+      const row = Math.floor(i / colsN), tx = left + 4 + r + (i % colsN) * 2 * r + (row % 2) * r * .5, ty = bot - 6 - r - row * 1.75 * r;
+      const y = -20 + (ty + 20) * p * p;
+      g.fillStyle = '#F2C46D'; g.strokeStyle = '#8A6220'; g.lineWidth = 1.2; g.beginPath(); g.ellipse(tx, y, r, r * .8, 0, 0, TAU); g.fill(); g.stroke();
+    }
+    if (landed) { g.fillStyle = '#FFF8E8'; for (let j = 0; j < 3; j++) { const i = Math.floor(rnd(j * 7 + Math.floor(t * 1.5)) * landed), row = Math.floor(i / colsN), tx = left + 4 + r + (i % colsN) * 2 * r + (row % 2) * r * .5, ty = bot - 6 - r - row * 1.75 * r; g.globalAlpha = Math.abs(Math.sin(t * 4.7 + j)); spark(g, tx - r * .3, ty - r * .3, r * .9); } g.globalAlpha = 1; }
+    g.strokeStyle = 'rgba(246,242,234,.85)'; g.lineWidth = 4; rr(g, left, topY, jw, jh, jw * .14); g.stroke();
+    g.fillStyle = '#D3DBE4'; rr(g, left + jw * .08, topY - jw * .14, jw * .84, jw * .16, 6); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(left + jw * .14, topY + jh * .15); g.lineTo(left + jw * .14, topY + jh * .55); g.stroke();
+    const sym = '#@!%&$*'; g.font = '900 22px Archivo,system-ui'; g.textAlign = 'center';
+    for (let i = 0; i < 4; i++) { const p = ((t * .7 + i * .25) % 1); g.globalAlpha = (1 - p) * ease(t / 1); g.fillStyle = '#F6F2EA'; g.fillText(sym[(i + Math.floor(t * .7 + i * .25)) % sym.length], cx + (rnd(i) - .5) * jw, topY - jw * .2 - p * h * .12); }
+    g.globalAlpha = 1;
+  } },
+{ bg: '#2E0A1B', ink: '#F6F2EA', dur: 7500, a: { gr: ['#3A0E24', '#1A0510'], bk: 10, bc: [GOLD, ROSE, WARM] },
+  when: () => TALK.length > 0,
+  html: `<p class="k r" ${d(.2)}>How you talk to Claude</p>
+  <p class="t r" ${d(.4)}>A typical prompt: ${D.medianWords} words.</p>
+  <div class="sp"></div>
+  <p class="p r" ${d(2)}>${frac(D.questions)} were questions; the rest were orders.</p>`,
+  fx(g, w, h, t) {
+    const m = Math.min(w, h * .52), base = m * .23, cols = ['#F2C46D', '#BFE0F5', '#E8A0AC', '#F6F2EA', '#E25C70', '#A8D5BF'];
+    const pos = [[.5, .55], [.21, .4], [.79, .41], [.22, .72], [.79, .71], [.5, .84]];
+    TALK.forEach((wd, i) => {
+      const r = base * Math.sqrt(wd[1] / TALK[0][1]) * back((t - .3 - i * .14) / .7); if (!(r > 0)) return;
+      const x = pos[i][0] * w + Math.sin(t * .7 + i * 2) * 6, y = pos[i][1] * h + Math.cos(t * .9 + i) * 7;
+      const gl = g.createRadialGradient(x, y, r * .8, x, y, r * 1.5); gl.addColorStop(0, 'rgba(255,220,150,.16)'); gl.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = gl; g.beginPath(); g.arc(x, y, r * 1.5, 0, TAU); g.fill();
+      g.fillStyle = cols[i]; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+      g.fillStyle = '#2E0A1B'; g.textAlign = 'center'; g.font = `900 ${Math.round(Math.min(r * .36, r * 1.7 / un(wd[0]).length))}px Archivo,system-ui`; g.fillText(un(wd[0]), x, y + r * .05);
+      g.font = `700 ${Math.round(r * .22)}px Archivo,system-ui`; g.fillText(f(wd[1]), x, y + r * .34);
+    });
+  } },
+{ id: 'books', bg: '#0B2C22', ink: '#FFF4EC', dur: 10000, a: { gr: ['#0F3528', '#061C15'], bk: 8, bc: [GOLD, WARM] }, when: () => D.wordsTyped > 0,
+  html: `<p class="k r" ${d(.2)}>Books you could have written</p>
+  <div class="h r z" style="--d:.35s;color:#F2C46D">${bookR < 1 ? cnt(Math.round(bookR * 100), { suf: '%' }) : cnt(+bookR.toFixed(1), { dec: 1, suf: '×' })}</div>
+  <p class="t r" ${d(.6)}>${bookR < 1 ? 'of ' : ''}${BOOKS[bookHero][0]}.</p>
+  <p class="p r" ${d(.85)}><b>You typed ${f(D.wordsTyped)} words to Claude.</b>${[bookMore >= 0 ? `${times(D.wordsTyped / BOOKS[bookMore][1])} × ${BOOKS[bookMore][0]}` : '', bookPart >= 0 ? `${Math.round(ratio(bookPart) * 100)}% of ${BOOKS[bookPart][0]}` : ''].filter(Boolean).map(s => ` Or ${s}.`).join('')}</p>
+  <div class="sp fig"></div>
+  <div class="tile r" style="--d:4.4s;background:#F2C46D;color:#2A0B14"><span>Claude wrote back</span><b>${cw >= 1e7 ? f(Math.round(cw / 1e6)) + 'M' : cw >= 1e6 ? (cw / 1e6).toFixed(1) + 'M' : f(Math.round(cw / 1e3)) + 'K'} words</b><span>${cHero === HPS ? `about ${times(cR)} complete Harry Potter series` : cR >= 1 ? `about ${times(cR)} × ${BOOKS[HP1][0]}` : `${Math.round(cR * 100)}% of ${BOOKS[HP1][0]}`}${cMore >= 0 ? `, or ${times(cw / BOOKS[SOIAF][1])} × A Song of Ice and Fire` : ''}.</span></div>
+  <p class="n r" ${d(4.6)}>Estimated.</p>`,
+  fx(g, w, h, t, b) {
+    if (!b || b.w < 20 || b.h < 20) return;
+    const r = bookR, n = r < 1 ? 1 : Math.ceil(r - 1e-9), shown = RM ? r : r * ease((t - .35) / 1.5), pull = RM ? 1 : ease((t - 3.4) / 1.5);
+    const titles = BOOKS[bookHero][2], gx = b.x + b.w / 2, gy = b.y + b.h * .75;
+    const glow = g.createRadialGradient(gx, gy, 0, gx, gy, b.w * .6); glow.addColorStop(0, `rgba(${GOLD},.2)`); glow.addColorStop(1, `rgba(${GOLD},0)`); g.fillStyle = glow; g.fillRect(0, 0, w, h);
+    // your shelf: books fill as the count rolls up, the last one partly; then it shrinks into the corner
+    const sh0 = Math.min(b.h * .8, b.w * .55), sw0 = Math.min(sh0 * .26, b.w * .72 / (n + .6)), k = 1 - pull * .72;
+    const sh = sh0 * k, sw = sw0 * k, gap = sw * .14, rowW = n * sw + (n - 1) * gap, base = b.y + b.h - 6;
+    const x0 = (b.x + (b.w - rowW) / 2) * (1 - pull) + (b.x + 10) * pull;
+    g.fillStyle = '#5B3A22'; rr(g, x0 - 9 * k, base, rowW + 18 * k, Math.max(3, 7 * k), 2); g.fill(); g.fillStyle = 'rgba(255,214,150,.4)'; g.fillRect(x0 - 9 * k, base, rowW + 18 * k, 1);
+    for (let i = 0; i < n; i++) {
+      const fill = cl(shown - i, 0, 1), x = x0 + i * (sw + gap), hh = sh * (1 - (i % 3) * .06), y = base - hh, c = SPINE[i % SPINE.length];
+      if (fill < 1) { g.strokeStyle = 'rgba(255,244,236,.35)'; g.lineWidth = 1; rr(g, x + .5, y + .5, sw - 1, hh - 1, 3 * k); g.stroke(); }
+      if (fill <= 0) continue;
+      g.save(); rr(g, x, y, sw, hh, 3 * k); g.clip(); g.beginPath(); g.rect(x, base - hh * fill, sw, hh * fill); g.clip();
+      g.fillStyle = c.bg; g.fillRect(x, y, sw, hh);
+      const sg = g.createLinearGradient(x, 0, x + sw, 0); sg.addColorStop(0, 'rgba(255,255,255,.2)'); sg.addColorStop(.3, 'rgba(255,255,255,0)'); sg.addColorStop(1, 'rgba(0,0,0,.3)'); g.fillStyle = sg; g.fillRect(x, y, sw, hh);
+      g.fillStyle = c.band; g.fillRect(x, y + hh * .07, sw, Math.max(1, hh * .018)); g.fillRect(x, y + hh * .105, sw, Math.max(1, hh * .008)); g.fillRect(x, base - hh * .09, sw, Math.max(1, hh * .018));
+      if (sw > 10) { const fs = Math.min(sw * .42, 15); g.font = `800 ${fs}px Archivo,system-ui`; const ti = titles.find(s2 => g.measureText(s2).width < hh * .66);
+        if (ti) { g.translate(x + sw / 2, y + hh * .5); g.rotate(-Math.PI / 2); g.fillStyle = c.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ti, 0, 0); g.textBaseline = 'alphabetic'; } }
+      g.restore();
+    }
+    if (!RM && t > 2 && pull < .05) { const p = ((t - 2) % 2.6) / 1.2; if (p < 1) { g.save(); g.beginPath(); for (let i = 0; i < Math.floor(shown); i++) g.rect(x0 + i * (sw + gap), base - sh, sw, sh); g.clip(); const sx = x0 - 40 + (rowW + 80) * p, sg = g.createLinearGradient(sx - 30, 0, sx + 30, 0); sg.addColorStop(0, 'rgba(255,240,200,0)'); sg.addColorStop(.5, 'rgba(255,240,200,.35)'); sg.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = sg; g.fillRect(sx - 30, base - sh, 60, sh); g.restore(); } }
+    if (pull <= .01) return;
+    g.globalAlpha = pull; g.fillStyle = 'rgba(255,244,236,.85)'; g.font = '700 12px Archivo,system-ui'; g.textAlign = 'left'; g.fillText('you', x0, base - sh - 6);
+    // Claude's wall: one spine per book, a colour per series, filling in as the camera pulls back
+    const N = Math.max(1, Math.round(cR * (cHero === HPS ? 7 : 1))), top = b.y, wallH = base - sh - 24 - (top + 16);
+    let sz = 14; for (; sz > 2; sz--) { const per = Math.floor(b.w / (sz * 1.25)), rows = Math.ceil(N / per); if (rows * sz * 4.4 <= wallH) break; }
+    const per = Math.max(1, Math.floor(b.w / (sz * 1.25))), rowH = sz * 4.4, vis = Math.round(N * (RM ? 1 : ease((t - 3.7) / 1.8)));
+    g.fillText('Claude', b.x, top + 11);
+    for (let i = 0; i < vis; i++) {
+      const row = Math.floor(i / per), col = i % per, x = b.x + col * sz * 1.25, y = top + 16 + row * rowH, set = cHero === HPS ? Math.floor(i / 7) : i, c = SPINE[set % SPINE.length], dip = (i % 7 === 3 ? rowH * .08 : 0);
+      g.fillStyle = c.bg; g.fillRect(x, y + dip, sz, rowH - 3 - dip);
+      if (sz >= 5) { g.fillStyle = c.band; g.fillRect(x, y + dip + (rowH - 3 - dip) * .12, sz, 1); }
+      if (col === 0) { g.fillStyle = '#5B3A22'; g.fillRect(b.x - 2, y + rowH - 3, Math.min(per, N - row * per) * sz * 1.25 + 2, 2); }
+    }
+    if (!RM && vis === N) { const rowsN = Math.ceil(N / per), p = ((t - 5.6) % 3) / 1.4; if (p > 0 && p < 1) { g.save(); g.beginPath(); g.rect(b.x, top + 16, per * sz * 1.25, rowsN * rowH); g.clip(); g.globalCompositeOperation = 'lighter'; const sx = b.x - 60 + (b.w + 120) * p, sg = g.createLinearGradient(sx - 50, 0, sx + 50, 0); sg.addColorStop(0, 'rgba(255,230,170,0)'); sg.addColorStop(.5, 'rgba(255,230,170,.22)'); sg.addColorStop(1, 'rgba(255,230,170,0)'); g.fillStyle = sg; g.fillRect(sx - 50, top, 100, rowsN * rowH + 20); g.restore(); } }
+    g.globalAlpha = 1;
+  } },
+{ bg: '#121C4C', ink: '#FFFFFF', dur: 9000, a: { gr: ['#1A2560', '#0B1234'], au: [EMER, ROSE], bk: 8 }, when: () => PERS,
+  html: `<p class="k r" ${d(.2)}>Your Claude personality</p>
+  <div class="h r z" style="--d:.35s;color:#F2C46D;letter-spacing:.04em">ASCD</div>
+  <p class="t r" ${d(.6)}>The Marathon Foreman</p>
+  <div class="cards" style="margin-top:1cqh">${[['A', 'Afternoon', 'Prompt peak at ' + hl(PK)], ['S', 'Shell', D.bash + '% of tool calls are Bash'], ['C', 'Commander', (100 - D.questions) + '% orders, ' + D.questions + '% questions'], ['D', 'Delegator', f(D.agents) + ' sub-agents, ' + D.atOnce + ' at once']].map((c, i) => `<div class="r f" style="--d:${1 + i * .2}s"><b>${c[0]}</b><strong>${c[1]}</strong><span>${c[2]}</span></div>`).join('')}</div>
+  <div class="sp"></div>
+  <p class="p r" ${d(2.2)}>You run the afternoon shift in shell, give the orders, and send a crew of ${D.atOnce <= 20 ? NW[D.atOnce] : f(D.atOnce)} to do them. ${D.streak} days without a day off.</p>`,
+  fx(g, w, h, t) {
+    const cx = w / 2, cy = h * .3, R = Math.hypot(w, h);
+    g.fillStyle = 'rgba(255,217,138,.06)';
+    for (let i = 0; i < 18; i++) { const a = i / 18 * TAU + t * .12; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R, a, a + TAU / 36); g.closePath(); g.fill(); }
+    const gl = g.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w, h) * .4); gl.addColorStop(0, `rgba(${GOLD},.22)`); gl.addColorStop(1, `rgba(${GOLD},0)`); g.fillStyle = gl; g.fillRect(0, 0, w, h);
+  } },
+{ bg: '#EEF2F5', ink: '#0A1430', gl: '#F2C46D', dur: 7500, snapT: 1.4, a: { gr: ['#F6F9FA', '#E0E8EE'], bk: 6, bc: [GOLD], add: 0, sn: 0 }, when: () => PP > 0,
+  html: `<p class="k r" ${d(.2)}>Number one project</p>
+  <div style="display:flex;align-items:baseline;gap:3cqw"><div class="h r z" style="--d:.35s;color:#A3192F">${cnt(PP, { suf: '%' })}</div><p class="t r" ${d(.55)}>of your heart</p></div>
+  <p class="p r" ${d(.75)}>${f(D.projects[0] || 0)} prompts went to one project, out of ${f(D.projectCount)}.</p>
+  <div class="tm" style="margin-top:1.4cqh">${(() => { const n = Math.min(5, D.projects.length), T = [['grid-row:1/6', '#A3192F', '#FFF4EC'], [n === 2 ? 'grid-row:1/6' : 'grid-row:1/3', '#0A1430', '#F6F2EA'], [n === 3 ? 'grid-row:3/6' : '', '#F2C46D', '#1E1406'], [n === 4 ? 'grid-row:4/6' : '', '#BFE0F5', '#0A1430'], ['', '#A8D5BF', '#0B231C']];
+    return D.projects.slice(0, 5).map((p, i) => `<div class="r z" style="--d:${(.9 + i * .15).toFixed(2)}s;${T[i][0]};background:${T[i][1]};color:${T[i][2]}"><b>${f(p)}</b>No. ${i + 1}</div>`).join(''); })()}
+  </div>
+  <div class="sp"></div>${D.projectCount > 5 ? `<p class="n r" ${d(1.8)}>Plus ${f(D.projectCount - 5)} side projects.</p>` : ''}`,
+  fx(g, w, h, t) { glitter(g, w, h, t, 70, .9); } },
+{ bg: '#0A2B30', ink: '#F6F2EA', gl: '#FFFFFF', dur: 7500, a: { gr: ['#0D3238', '#061B1F'], bk: 7 },
+  html: `<p class="k r" ${d(.2)}>You and your crew wrote</p><div class="sp"></div>
+  <div class="h xs r z" style="--d:.4s;color:#BFE0F5">${cnt(D.lines, { pre: '+' })}</div>
+  <p class="t r" ${d(.65)}>lines of code</p>
+  <p class="p r" ${d(.85)}>and deleted only ${f(D.removed)}.${D.lines > 2 * D.removed ? ' Builder energy.' : ''}</p>
+  <div class="sp"></div>
+  <div class="row"><div class="tile r" style="--d:1.6s;background:#BFE0F5;color:#0A1430"><span>Pull requests</span><b>${D.prs}</b><span>opened</span></div><div class="tile r" style="--d:1.75s;background:#F6F2EA;color:#0A2B30"><span>Longest session</span><b>${D.longest[0]}</b><span>${D.longest[1]}</span></div></div>
+  ${D.tokWindow ? `<p class="n r" ${d(2)}>${D.tokWindow}.</p>` : ''}`,
+  fx(g, w, h, t) {
+    const lh = 11, sp = 70, off = (t * sp) % lh, n = Math.ceil(h / lh) + 2, first = Math.floor(t * sp / lh);
+    const cols = ['#BFE0F5', '#F2C46D', '#E8A0AC', '#E25C70', '#F6F2EA'];
+    for (let r = 0; r < n; r++) {
+      const idx = r + first, y = r * lh - off, add = rnd(idx * 3) > .72; let x = w * .06 + Math.floor(rnd(idx) * 4) * 14;
+      if (add) { g.fillStyle = 'rgba(140,230,180,.12)'; g.fillRect(0, y - 2, w, lh - 1); g.fillStyle = 'rgba(140,230,180,.8)'; g.fillRect(w * .02, y + 1, 5, 2); g.fillRect(w * .02 + 1.5, y - .5, 2, 5); }
+      const segs = 1 + Math.floor(rnd(idx + 1) * 4);
+      for (let s = 0; s < segs; s++) { const len = 10 + rnd(idx * 7 + s) * 55; g.fillStyle = cols[Math.floor(rnd(idx * 5 + s) * 5)]; g.globalAlpha = .28; rr(g, x, y, len, 4, 2); g.fill(); x += len + 6; }
+    }
+    g.globalAlpha = 1;
+  } },
+{ bg: '#070F26', ink: '#F6F2EA', dur: 0, snapT: 1.4, a: { gr: ['#0A1430', '#03070F'], au: [EMER, ROSE], bk: 12 },
+  html: `<div class="card r z" style="--d:.3s;margin-top:1cqh">
+    <span style="font-weight:700;font-size:min(3.8cqw,2cqh)">${D.name} · Claude Wrapped ${D.year}</span>
+    ${PERS ? '<b style="font-size:min(8cqw,4.2cqh);font-weight:900;line-height:1">ASCD · The Marathon Foreman</b>' : ''}
+    <div class="g">${[['Prompts', f(D.prompts)], ['Tokens', D.tokens.toFixed(1) + 'B'], ['Busiest time', hl(PK)], ['Streak', D.streak + ' days'], ['Top model', D.models[0][0]], ['Sub-agents at once', D.atOnce], ['Crew tokens', D.agentTok + 'B'], ['Top swear', D.swears[0][0]]].map(c => `<div><span>${c[0]}</span><b>${c[1]}</b></div>`).join('')}</div>
+  </div>
+  <p class="t r" ${d(1)}>See you in ${D.year + 1}. Bring snacks.</p>
+  <div class="sp"></div>
+  <button class="btn big r" ${d(1.4)} id="again">${raw ? 'Watch again' : 'Make yours'}</button>`,
+  fx(g, w, h, t) {
+    [[GOLD, .3, .25, 0, .45], ['43,140,110', .75, .5, 2, .5], ['180,30,60', .4, .8, 4, .5]].forEach(([c, x, y, o, a]) => {
+      const X = w * (x + .12 * Math.sin(t * .4 + o)), Y = h * (y + .08 * Math.cos(t * .5 + o)), R = Math.max(w, h) * .45;
+      const gr = g.createRadialGradient(X, Y, 0, X, Y, R); gr.addColorStop(0, `rgba(${c},${a})`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    });
+    glitter(g, w, h, t, 140, .5);
+  } }
+];
+const S = ALL.filter(s => !s.when || s.when());
+S.forEach((s, i) => s.seed = i * 17.3 + 5);
+
+const app = document.getElementById('app'), bg = document.getElementById('bg'), barsEl = document.getElementById('bars'), ov = document.getElementById('ov'), og = ov.getContext('2d');
+document.getElementById('ttl').textContent = `Claude Wrapped · ${D.year}`;
+const secs = S.map((s, i) => {
+  const el = document.createElement('section'); el.className = 's'; el.style.setProperty('--bg', s.bg); el.style.setProperty('--ink', s.ink); if (s.gl) el.style.setProperty('--gl', s.gl);
+  el.setAttribute('aria-label', `Slide ${i + 1} of ${S.length}`);
+  el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="c">${s.html}</div>`;
+  app.insertBefore(el, ov); s.g = el.querySelector('canvas').getContext('2d'); s.c = el.querySelector('canvas'); return el;
+});
+barsEl.innerHTML = S.map(() => '<div><i></i></div>').join('');
+const fills = [...barsEl.querySelectorAll('i')];
+let cur = -1, outI = -1, outAt = 0, elapsed = 0, startAt = 0, paused = false, holding = false, sharing = false, last = performance.now(), tr = null;
+
+function finalCounts(root) { root.querySelectorAll('[data-n]').forEach(e => { const n = +e.dataset.n, dec = +e.dataset.dec; e.textContent = e.dataset.pre + (dec ? n.toFixed(dec) : f(n)) + e.dataset.suf; }); }
+function fitText(root) { // shrink any no-wrap hero or tile figure that is wider than its box
+  root.querySelectorAll('.h, .tile b').forEach(el => { if (el._fs === undefined) el._fs = el.style.fontSize; el.style.fontSize = el._fs; const w = el.clientWidth, s = el.scrollWidth;
+    if (s > w + 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * w / s * .97).toFixed(2) + 'px'; });
+}
+const pos = (v, size) => !v ? size / 2 : String(v).endsWith('%') ? parseFloat(v) / 100 * size : parseFloat(v);
+function show(i, x, y) {
+  if (i < 0 || i >= S.length || i === cur) return;
+  const now = performance.now();
+  secs.forEach(e => e.classList.remove('out'));
+  if (cur >= 0) { secs[cur].classList.remove('on', 'wipe'); secs[cur].classList.add('out'); outI = cur; outAt = now; tr = RM ? null : { t0: now, x: pos(x, app.clientWidth), y: pos(y, app.clientHeight) }; }
+  const el = secs[i]; el.classList.remove('out', 'on', 'wipe');
+  el.style.setProperty('--x', x || '50%'); el.style.setProperty('--y', y || '50%');
+  finalCounts(el); fitText(el);
+  void el.offsetWidth; el.classList.add('on'); if (cur >= 0 && !RM) el.classList.add('wipe');
+  cur = i; elapsed = 0; startAt = now;
+  app.style.setProperty('--ink', S[i].ink); bg.style.backgroundColor = S[i].bg;
+  el.querySelectorAll('[data-n]').forEach(e => e._t0 = now);
+  fills.forEach((b, k) => b.style.width = k < i ? '100%' : '0%');
+  if (i === 0) crew.P = null;
+}
+function fit(c, g) {
+  const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); return [w, h];
+}
+function figBox(i) { const fe = secs[i].querySelector('.fig'); if (!fe) return null; const a = secs[i].getBoundingClientRect(), r = fe.getBoundingClientRect(); return { x: r.left - a.left, y: r.top - a.top, w: r.width, h: r.height }; }
+function draw(i, t) { const s = S[i]; const [w, h] = fit(s.c, s.g); if (w && h) { try { paint(s, s.g, w, h, RM ? 30 : t, figBox(i)); } catch (e) { console.error(e); } } }
+function overlay(now) { // in front of everything: a few near, out-of-focus flakes; frost forming and melting along the wipe
+  const [w, h] = fit(ov, og); if (RM || !w) return;
+  const T = now / 1000, fl = sprite(WHITE, 1), n = Math.max(4, Math.round(w * h / 50000));
+  for (let k = 0; k < n; k++) {
+    const q = k * 2.71 + .9, r = 6 + rnd(q) * 12, sp = 38 + rnd(q + 1.3) * 34, L = h + 4 * r;
+    const x = mod(rnd(q + 2.2) * w + Math.sin(T * .4 + k * 2) * 28 + T * 8, w + 4 * r) - 2 * r, y = mod(rnd(q + 3.9) * L + T * sp, L) - 2 * r;
+    og.globalAlpha = .12 + rnd(q + 5.1) * .14; og.drawImage(fl, x - r * 1.6, y - r * 1.6, r * 3.2, r * 3.2);
+  }
+  og.globalAlpha = 1;
+  if (!tr) return;
+  const tt = (now - tr.t0) / 1000; if (tt > 1.3) { tr = null; return; }
+  const R = wipeE(cl(tt / .75, 0, 1)) * 1.5 * Math.hypot(w, h) / Math.SQRT2, fade = tt < .75 ? 1 : cl(1 - (tt - .75) / .5, 0, 1);
+  if (R > 2) { const gr = og.createRadialGradient(tr.x, tr.y, Math.max(0, R - 46), tr.x, tr.y, R + 6); gr.addColorStop(0, 'rgba(225,240,255,0)'); gr.addColorStop(.82, `rgba(225,240,255,${.26 * fade})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); og.fillStyle = gr; og.beginPath(); og.arc(tr.x, tr.y, R + 6, 0, TAU); og.fill(); }
+  for (let k = 0; k < 130; k++) {
+    const x = rnd(k * 9.13 + 1) * w, y = rnd(k * 4.71 + 2) * h, e = Math.hypot(x - tr.x, y - tr.y) - R;
+    const a = (e > 0 ? cl(1 - e / 110, 0, 1) : Math.exp(e / 60)) * fade * .6; if (a < .03) continue;
+    const s = (24 + rnd(k * 2.3) * 40) * (e > 0 ? .55 + .45 * cl(1 - e / 110, 0, 1) : 1);
+    og.globalAlpha = a; og.save(); og.translate(x, y); og.rotate(rnd(k * 6.1) * TAU); og.drawImage(FERN[k % FERN.length], -s / 2, -s / 2, s, s); og.restore();
+  }
+  og.globalAlpha = 1;
+}
+function frame(now) {
+  const dt = Math.min(100, now - last); last = now;
+  const s = S[cur];
+  if (!paused && !holding && !sharing && !document.hidden && s.dur) {
+    elapsed += dt; fills[cur].style.width = Math.min(100, elapsed / s.dur * 100) + '%';
+    if (elapsed >= s.dur) show(cur + 1);
+  }
+  const t = (now - startAt) / 1000;
+  draw(cur, t);
+  if (outI >= 0 && now - outAt < 800) draw(outI, (now - startAt) / 1000 + 5); else if (outI >= 0) { secs[outI].classList.remove('out'); outI = -1; }
+  secs[cur].querySelectorAll('[data-n]').forEach(e => {
+    const n = +e.dataset.n, p = RM ? 1 : ease((now - e._t0 - 350) / 1500), dec = +e.dataset.dec;
+    e.textContent = e.dataset.pre + (dec ? (n * p).toFixed(dec) : f(Math.round(n * p))) + e.dataset.suf;
+  });
+  overlay(now);
+  requestAnimationFrame(frame);
+}
+function setPaused(p) { paused = p; app.classList.toggle('paused', p); const b = document.getElementById('pause'); b.setAttribute('aria-pressed', p); b.setAttribute('aria-label', p ? 'Play story' : 'Pause story'); }
+let downAt = null, holdTimer;
+app.addEventListener('pointerdown', e => { if (sharing || e.target.closest('button,a,.cmd')) return; downAt = performance.now(); holdTimer = setTimeout(() => { holding = true; app.classList.add('paused'); }, 260); });
+const end_ = e => {
+  if (downAt === null) return; clearTimeout(holdTimer); const wasHold = holding; holding = false; downAt = null; if (!paused) app.classList.remove('paused');
+  if (wasHold || e.type !== 'pointerup') return;
+  const r = app.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  px < r.width * .3 ? show(cur - 1, px + 'px', py + 'px') : show(cur + 1, px + 'px', py + 'px');
+};
+app.addEventListener('pointerup', end_); app.addEventListener('pointercancel', end_); app.addEventListener('pointerleave', end_);
+document.getElementById('pause').addEventListener('click', () => setPaused(!paused));
+document.getElementById('again').addEventListener('click', () => { setPaused(false); show(0); });
+const copyB = document.getElementById('copy');
+if (copyB) { // the clipboard may be blocked (claude.ai's frame, plain http): select the command instead
+  const pick = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('cmd')); getSelection().removeAllRanges(); getSelection().addRange(r);
+    copyB.textContent = /Mac|iPhone|iPad/.test(navigator.userAgent) ? 'Press ⌘C' : 'Press Ctrl+C'; };
+  copyB.addEventListener('click', () => { try { navigator.clipboard.writeText(INSTALL).then(() => { copyB.textContent = 'Copied'; }, pick); } catch (e) { pick(); } });
+  document.getElementById('peek').addEventListener('click', () => show(1, '100%', '50%'));
+}
+addEventListener('keydown', e => {
+  if (sharing) { if (e.key === 'Escape') closeShare(); return; }
+  if (e.key === 'ArrowRight') show(cur + 1, '100%', '50%'); else if (e.key === 'ArrowLeft') show(cur - 1, '0%', '50%');
+  else if (e.key === ' ' && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); setPaused(!paused); }
+});
+addEventListener('resize', () => { if (cur >= 0) fitText(secs[cur]); });
+// Share: the current slide redrawn as a 1080x1920 story image (scene re-rendered, text placed from the slide's own layout).
+const sheet = document.getElementById('sheet'), shot = document.getElementById('shot'), shmsg = document.getElementById('shmsg'), saveB = document.getElementById('save');
+const HOLD = 'Press and hold the image, then tap Save to Photos. Then add it to your Instagram story.';
+let shotBlob = null, shotURL = '', shotI = 0, dlP = null, DL = null;
+function getDL() { if (!dlP && window.claude && typeof window.claude.use === 'function') dlP = window.claude.use('downloads').catch(() => null); return dlP || Promise.resolve(null); }
+const kw = v => { const p = parseFloat(v) || 100; return p >= 118.75 ? 'expanded' : p >= 106.25 ? 'semi-expanded' : p > 93.75 ? 'normal' : p > 81.25 ? 'semi-condensed' : 'condensed'; };
+const clear = c => !c || c === 'transparent' || /,\s*0\)$/.test(c);
+async function poster(i) {
+  if (document.fonts) await Promise.all(['900', '800', '700', '600'].map(w => document.fonts.load(`${w} 40px Archivo`).catch(() => 0)));
+  const s = S[i], el = secs[i], c = el.querySelector('.c'), PW = 1080, PH = 1920;
+  el.querySelectorAll('[data-n]').forEach(e => { e._t0 = -1e9; }); finalCounts(el);
+  el.classList.add('snap'); void el.offsetWidth;
+  try {
+    const R = el.getBoundingClientRect(), W = R.width, H = R.height, kids = [...c.children];
+    const sps = kids.filter(k => k.classList.contains('sp')), N = sps.length, spH = sps.reduce((a, k) => a + k.offsetHeight, 0);
+    const last = kids[kids.length - 1], bottom = last.offsetTop + last.offsetHeight + 24;
+    // lay the slide out as if the screen were 9:16: free space moves through the spacers, like the flex layout does
+    let Hp = W * 16 / 9;
+    const fig = el.querySelector('.fig'); // the bookshelf keeps most of its height in the story image
+    if (N) Hp = Math.max(Hp, H - spH + 8 * N + (fig ? fig.offsetHeight * .75 : 0)); else Hp = Math.max(Hp, bottom);
+    const shift = e => { if (!N) return 0; let t = e; while (t.parentElement !== c) t = t.parentElement; let n = 0; for (const k of kids) { if (k === t) break; if (k.classList.contains('sp')) n++; } return (Hp - H) * n / N; };
+    const op = e => { let o = 1; for (let a = e; a && a !== el; a = a.parentElement) o *= +getComputedStyle(a).opacity; return o; };
+    const sc = Math.min(PW / W, PH / Hp), cv = document.createElement('canvas'); cv.width = PW; cv.height = PH;
+    const g = cv.getContext('2d');
+    g.fillStyle = s.bg; g.fillRect(0, 0, PW, PH);
+    const ox = (PW - W * sc) / 2, oy = (PH - Hp * sc) / 2; g.translate(ox, oy); g.scale(sc, sc);
+    const fb = figBox(i), fe = el.querySelector('.fig'); if (fb && N) { fb.y += shift(fe); fb.h += (Hp - H) / N; }
+    // the winter light fills the whole image; the scene stays inside the slide's own area
+    g.save(); g.translate(-ox / sc, -oy / sc); try { amb(s, g, PW / sc, PH / sc, s.snapT || 8); } catch (e) { console.error(e); } g.restore();
+    g.save(); g.beginPath(); g.rect(0, 0, W, Hp); g.clip(); try { s.fx(g, W, Hp, s.snapT || 8, fb); } catch (e) { console.error(e); } g.restore();
+    if (s.reset) s.reset();
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.shadowBlur = 0; g.globalCompositeOperation = 'source-over';
+    c.querySelectorAll('*').forEach(e => {
+      if (e.closest('button')) return;
+      const cs = getComputedStyle(e), card = e.classList.contains('card');
+      if (!card && clear(cs.backgroundColor)) return;
+      const r = e.getBoundingClientRect(), x = r.left - R.left, y = r.top - R.top + shift(e);
+      let fill = cs.backgroundColor;
+      if (card) { fill = g.createLinearGradient(x, y, x + r.width, y + r.height); fill.addColorStop(0, '#FFF0C8'); fill.addColorStop(.42, '#EDC46C'); fill.addColorStop(.74, '#C08A33'); fill.addColorStop(1, '#F4D68E'); }
+      g.globalAlpha = op(e); g.fillStyle = fill; rr(g, x, y, r.width, r.height, Math.min(parseFloat(cs.borderTopLeftRadius) || 0, r.width / 2, r.height / 2)); g.fill();
+    });
+    const tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); let n;
+    while ((n = tw.nextNode())) {
+      const pe = n.parentElement; if (!n.textContent.trim() || pe.closest('button')) continue;
+      const cs = getComputedStyle(pe), dy = shift(pe), re = /\S+/g; let m;
+      g.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      if ('fontStretch' in g) g.fontStretch = kw(cs.fontStretch);
+      if ('letterSpacing' in g) g.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+      g.fillStyle = cs.color; g.globalAlpha = op(pe);
+      const mt = g.measureText('Hg'), asc = mt.fontBoundingBoxAscent, ds = mt.fontBoundingBoxDescent, bl = asc && ds ? asc / (asc + ds) : .8;
+      while ((m = re.exec(n.textContent))) {
+        const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+        const r = rg.getBoundingClientRect(); if (!r.width) continue;
+        g.fillText(m[0], r.left - R.left, r.top - R.top + dy + r.height * bl, r.width + 1);
+      }
+    }
+    g.globalAlpha = 1; g.fillStyle = s.ink; g.font = '800 14px Archivo, system-ui, sans-serif';
+    if ('fontStretch' in g) g.fontStretch = 'normal'; if ('letterSpacing' in g) g.letterSpacing = '0px';
+    g.fillText(`Claude Wrapped ${D.year}`, 16, 38); g.textAlign = 'right'; g.fillText(un(D.name), W - 16, 38);
+    return await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('no image')), 'image/png'));
+  } finally { el.classList.remove('snap'); }
+}
+async function openShare() {
+  const i = shotI = cur; sharing = true; sheet.hidden = false; saveB.hidden = true; shot.removeAttribute('src'); shotBlob = null;
+  shmsg.textContent = 'Making your story image…'; document.getElementById('shclose').focus();
+  let b = null; try { b = await poster(i); } catch (e) { console.error(e); }
+  if (!sharing || shotI !== i) return;
+  if (!b) { shmsg.textContent = 'Could not make the image here, sorry.'; return; }
+  shotBlob = b; if (shotURL) URL.revokeObjectURL(shotURL); shotURL = URL.createObjectURL(b); shot.src = shotURL; shmsg.textContent = HOLD;
+  DL = await getDL();
+  if (sharing && shotI === i && DL) { saveB.hidden = false; shmsg.textContent = 'Tap Save image. In the Claude iPhone app that opens the share sheet: pick Instagram, then Story. Or press and hold the image to save it to Photos.'; }
+}
+function closeShare() { sharing = false; sheet.hidden = true; document.getElementById('share').focus(); }
+document.getElementById('share').addEventListener('click', openShare);
+document.getElementById('shclose').addEventListener('click', closeShare);
+saveB.addEventListener('click', async () => {
+  if (!DL || !shotBlob) return;
+  try { await DL.save({ filename: `claude-wrapped-${D.year}-slide-${shotI + 1}.png`, data: shotBlob }); shmsg.textContent = 'Saved. Now add it to your Instagram story.'; }
+  catch (e) {
+    const code = e && e.code;
+    if (code === 'declined') shmsg.textContent = 'Not saved. Tap Save image to try again.';
+    else if (code === 'rate_limited') shmsg.textContent = 'One moment, then tap Save image again.';
+    else { saveB.hidden = true; shmsg.textContent = HOLD; }
+  }
+});
+setTimeout(getDL, 1500);
+// text-fit check: every text box that is wider or taller than its box or the slide (run fitCheck() in the console)
+window.fitCheck = () => {
+  const out = [], a = app.getBoundingClientRect(), keep = cur, blk = el => { while (el && getComputedStyle(el).display === 'inline') el = el.parentElement; return el; };
+  secs.forEach((sec, i) => {
+    secs.forEach(x => x.classList.remove('on', 'out', 'wipe')); sec.classList.add('on', 'snap'); finalCounts(sec); fitText(sec);
+    const c = sec.querySelector('.c'), add = (el, what) => out.push({ slide: i + 1, el: typeof el.className === 'string' && el.className ? el.className : el.tagName, text: (el.textContent || '').trim().slice(0, 40), what });
+    if (c.scrollHeight > c.clientHeight + 1) add(c, `content ${c.scrollHeight - c.clientHeight}px taller than the slide`);
+    const fe = sec.querySelector('.fig'); if (fe && fe.clientHeight < a.height * .15 - 1) add(fe, `picture squeezed to ${fe.clientHeight}px`);
+    c.querySelectorAll('*').forEach(el => { const cs = getComputedStyle(el); if (cs.display === 'inline' || !el.textContent.trim()) return;
+      if (el.scrollWidth > el.clientWidth + 1) add(el, `text ${el.scrollWidth - el.clientWidth}px wider than its box`);
+      if (el.scrollHeight > el.clientHeight + 1 + parseFloat(cs.fontSize) * .25) add(el, `text ${el.scrollHeight - el.clientHeight}px taller than its box`); });
+    const walk = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); let nd;
+    while ((nd = walk.nextNode())) { if (!nd.textContent.trim()) continue; const b = blk(nd.parentElement).getBoundingClientRect(), rg = document.createRange(), slack = parseFloat(getComputedStyle(nd.parentElement).fontSize) * .25; rg.selectNodeContents(nd);
+      for (const q of rg.getClientRects()) { if (q.right > b.right + 1 || q.bottom > b.bottom + 1 + slack || q.left < b.left - 1) { add(nd.parentElement, 'text runs out of its box'); break; }
+        if (q.right > a.right || q.left < a.left || q.bottom > a.bottom || q.top < a.top) { add(nd.parentElement, 'text runs off the slide'); break; } } }
+    sec.classList.remove('snap', 'on');
+  });
+  cur = -1; show(keep); return out;
+};
+show(0); requestAnimationFrame(frame);
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { if (cur >= 0) fitText(secs[cur]); });
+}
+</script>
+</body>
+</html>
